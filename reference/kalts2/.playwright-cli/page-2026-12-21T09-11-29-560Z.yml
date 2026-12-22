@@ -1,0 +1,202 @@
+- main [ref=e2]:
+  - generic [ref=e3]:
+    - text: CHARACTER LAB / 干员模型拆件台
+    - heading "芬 · 模型拆件台" [level=1] [ref=e4]
+    - paragraph [ref=e5]:
+      - link "进入当前皮肤的正面试衣间 →" [ref=e6] [cursor=pointer]:
+        - /url: http://127.0.0.1:8773/wardrobe/?char=fang&skin=%E9%BB%98%E8%AE%A4
+  - navigation [ref=e7]:
+    - generic [ref=e8]:
+      - text: 干员
+      - combobox "干员" [ref=e9]:
+        - option "凯尔希·思衡托"
+        - option "芬" [selected]
+        - option "安赛尔"
+    - generic [ref=e10]:
+      - text: 皮肤
+      - combobox "皮肤" [ref=e11]:
+        - option "默认" [selected]
+        - option "十字郡"
+    - generic [ref=e12]:
+      - text: 视角
+      - combobox "视角" [ref=e13]:
+        - option "正面" [selected]
+        - option "背面"
+        - option "基建"
+    - generic [ref=e14]:
+      - text: 动作
+      - combobox "动作" [disabled] [ref=e15]
+    - button "暂停" [disabled] [ref=e16] [cursor=pointer]
+  - status [ref=e19]: 正在加载本地骨骼…
+  - generic [ref=e20]:
+    - heading "透明部件" [level=2] [ref=e21]
+    - generic [ref=e22]:
+      - text: 筛选
+      - searchbox "筛选" [ref=e23]
+    - text: 80 / 80 件
+    - generic [ref=e24]:
+      - link "F_Buckle" [ref=e25] [cursor=pointer]:
+        - /url: http://127.0.0.1:8773/operators/fang/parts/front/001_F_Buckle.png
+      - link "F_Card" [ref=e27] [cursor=pointer]:
+        - /url: http://127.0.0.1:8773/operators/fang/parts/front/002_F_Card.png
+      - link "F_Chest" [ref=e29] [cursor=pointer]:
+        - /url: http://127.0.0.1:8773/operators/fang/parts/front/003_F_Chest.png
+      - link "F_Hair_1" [ref=e31] [cursor=pointer]:
+        - /url: http://127.0.0.1:8773/operators/fang/parts/front/004_F_Hair_1.png
+      - link "F_Hair_2" [ref=e33] [cursor=pointer]:
+        - /url: http://127.0.0.1:8773/operators/fang/parts/front/005_F_Hair_2.png
+      - link "F_Hair_3" [ref=e35] [cursor=pointer]:
+        - /url: http://127.0.0.1:8773/operators/fang/parts/front/006_F_Hair_3.png
+      - link "F_Hair_4" [ref=e37] [cursor=pointer]:
+        - /url: http://127.0.0.1:8773/operators/fang/parts/front/007_F_Hair_4.png
+      - link "F_Hair_5" [ref=e39] [cursor=pointer]:
+        - /url: http://127.0.0.1:8773/operators/fang/parts/front/008_F_Hair_5.png
+      - link "F_Hair_6" [ref=e41] [cursor=pointer]:
+        - /url: http://127.0.0.1:8773/operators/fang/parts/front/009_F_Hair_6.png
+      - link "F_Hair_7" [ref=e43] [cursor=pointer]:
+        - /url: http://127.0.0.1:8773/operators/fang/parts/front/010_F_Hair_7.png
+      - link "F_Hat" [ref=e45] [cursor=pointer]:
+        - /url: http://127.0.0.1:8773/operators/fang/parts/front/011_F_Hat.png
+      - link "F_Head" [ref=e47] [cursor=pointer]:
+        - /url: http://127.0.0.1:8773/operators/fang/parts/front/012_F_Head.png
+      - link "F_L_Arm" [ref=e49] [cursor=pointer]:
+        - /url: http://127.0.0.1:8773/operators/fang/parts/front/013_F_L_Arm.png
+      - link "F_L_Calf" [ref=e51] [cursor=pointer]:
+        - /url: http://127.0.0.1:8773/operators/fang/parts/front/014_F_L_Calf.png
+      - link "F_L_Coat" [ref=e53] [cursor=pointer]:
+        - /url: http://127.0.0.1:8773/operators/fang/parts/front/015_F_L_Coat.png
+      - link "F_L_Ear" [ref=e55] [cursor=pointer]:
+        - /url: http://127.0.0.1:8773/operators/fang/parts/front/016_F_L_Ear.png
+      - link "F_L_Eye" [ref=e57] [cursor=pointer]:
+        - /url: http://127.0.0.1:8773/operators/fang/parts/front/017_F_L_Eye.png
+      - link "F_L_EyeWhite" [ref=e59] [cursor=pointer]:
+        - /url: http://127.0.0.1:8773/operators/fang/parts/front/018_F_L_EyeWhite.png
+      - link "F_L_Eye_1" [ref=e61] [cursor=pointer]:
+        - /url: http://127.0.0.1:8773/operators/fang/parts/front/019_F_L_Eye_1.png
+      - link "F_L_Eye_Anger" [ref=e63] [cursor=pointer]:
+        - /url: http://127.0.0.1:8773/operators/fang/parts/front/020_F_L_Eye_Anger.png
+      - link "F_L_Eye_Cry" [ref=e65] [cursor=pointer]:
+        - /url: http://127.0.0.1:8773/operators/fang/parts/front/021_F_L_Eye_Cry.png
+      - link "F_L_Eye_Gosh" [ref=e67] [cursor=pointer]:
+        - /url: http://127.0.0.1:8773/operators/fang/parts/front/022_F_L_Eye_Gosh.png
+      - link "F_L_Eye_Happy_Off" [ref=e69] [cursor=pointer]:
+        - /url: http://127.0.0.1:8773/operators/fang/parts/front/023_F_L_Eye_Happy_Off.png
+      - link "F_L_Eye_Off" [ref=e71] [cursor=pointer]:
+        - /url: http://127.0.0.1:8773/operators/fang/parts/front/024_F_L_Eye_Off.png
+      - link "F_L_Eye_Sad" [ref=e73] [cursor=pointer]:
+        - /url: http://127.0.0.1:8773/operators/fang/parts/front/025_F_L_Eye_Sad.png
+      - link "F_L_Eyebrow" [ref=e75] [cursor=pointer]:
+        - /url: http://127.0.0.1:8773/operators/fang/parts/front/026_F_L_Eyebrow.png
+      - link "F_L_Eyebrow_Happy" [ref=e77] [cursor=pointer]:
+        - /url: http://127.0.0.1:8773/operators/fang/parts/front/027_F_L_Eyebrow_Happy.png
+      - link "F_L_Eyebrow_1" [ref=e79] [cursor=pointer]:
+        - /url: http://127.0.0.1:8773/operators/fang/parts/front/028_F_L_Eyebrow_1.png
+      - link "F_L_Eyebrow_Anger" [ref=e81] [cursor=pointer]:
+        - /url: http://127.0.0.1:8773/operators/fang/parts/front/029_F_L_Eyebrow_Anger.png
+      - link "F_L_Eyebrow_Sad" [ref=e83] [cursor=pointer]:
+        - /url: http://127.0.0.1:8773/operators/fang/parts/front/030_F_L_Eyebrow_Sad.png
+      - link "F_L_Foot" [ref=e85] [cursor=pointer]:
+        - /url: http://127.0.0.1:8773/operators/fang/parts/front/031_F_L_Foot.png
+      - link "F_L_Forearm" [ref=e87] [cursor=pointer]:
+        - /url: http://127.0.0.1:8773/operators/fang/parts/front/032_F_L_Forearm.png
+      - link "F_L_Hand" [ref=e89] [cursor=pointer]:
+        - /url: http://127.0.0.1:8773/operators/fang/parts/front/033_F_L_Hand.png
+      - link "F_L_IndexFinger" [ref=e91] [cursor=pointer]:
+        - /url: http://127.0.0.1:8773/operators/fang/parts/front/034_F_L_IndexFinger.png
+      - link "F_L_MiddleFinger" [ref=e93] [cursor=pointer]:
+        - /url: http://127.0.0.1:8773/operators/fang/parts/front/035_F_L_MiddleFinger.png
+      - link "F_L_Palm" [ref=e95] [cursor=pointer]:
+        - /url: http://127.0.0.1:8773/operators/fang/parts/front/036_F_L_Palm.png
+      - link "F_L_RingFinger" [ref=e97] [cursor=pointer]:
+        - /url: http://127.0.0.1:8773/operators/fang/parts/front/037_F_L_RingFinger.png
+      - link "F_L_TailFinger" [ref=e99] [cursor=pointer]:
+        - /url: http://127.0.0.1:8773/operators/fang/parts/front/038_F_L_TailFinger.png
+      - link "F_L_Thigh" [ref=e101] [cursor=pointer]:
+        - /url: http://127.0.0.1:8773/operators/fang/parts/front/039_F_L_Thigh.png
+      - link "F_L_Thumb" [ref=e103] [cursor=pointer]:
+        - /url: http://127.0.0.1:8773/operators/fang/parts/front/040_F_L_Thumb.png
+      - link "F_Mouth" [ref=e105] [cursor=pointer]:
+        - /url: http://127.0.0.1:8773/operators/fang/parts/front/041_F_Mouth.png
+      - link "F_Mouth_1" [ref=e107] [cursor=pointer]:
+        - /url: http://127.0.0.1:8773/operators/fang/parts/front/042_F_Mouth_1.png
+      - link "F_Mouth_Anger" [ref=e109] [cursor=pointer]:
+        - /url: http://127.0.0.1:8773/operators/fang/parts/front/043_F_Mouth_Anger.png
+      - link "F_Mouth_Cry" [ref=e111] [cursor=pointer]:
+        - /url: http://127.0.0.1:8773/operators/fang/parts/front/044_F_Mouth_Cry.png
+      - link "F_Mouth_Gosh" [ref=e113] [cursor=pointer]:
+        - /url: http://127.0.0.1:8773/operators/fang/parts/front/045_F_Mouth_Gosh.png
+      - link "F_Mouth_Happy" [ref=e115] [cursor=pointer]:
+        - /url: http://127.0.0.1:8773/operators/fang/parts/front/046_F_Mouth_Happy.png
+      - link "F_Mouth_Sad" [ref=e117] [cursor=pointer]:
+        - /url: http://127.0.0.1:8773/operators/fang/parts/front/047_F_Mouth_Sad.png
+      - link "F_R_Arm" [ref=e119] [cursor=pointer]:
+        - /url: http://127.0.0.1:8773/operators/fang/parts/front/048_F_R_Arm.png
+      - link "F_R_Calf" [ref=e121] [cursor=pointer]:
+        - /url: http://127.0.0.1:8773/operators/fang/parts/front/049_F_R_Calf.png
+      - link "F_R_Coat" [ref=e123] [cursor=pointer]:
+        - /url: http://127.0.0.1:8773/operators/fang/parts/front/050_F_R_Coat.png
+      - link "F_R_Collar" [ref=e125] [cursor=pointer]:
+        - /url: http://127.0.0.1:8773/operators/fang/parts/front/051_F_R_Collar.png
+      - link "F_R_Ear" [ref=e127] [cursor=pointer]:
+        - /url: http://127.0.0.1:8773/operators/fang/parts/front/052_F_R_Ear.png
+      - link "F_R_Eye" [ref=e129] [cursor=pointer]:
+        - /url: http://127.0.0.1:8773/operators/fang/parts/front/053_F_R_Eye.png
+      - link "F_R_EyeWhite" [ref=e131] [cursor=pointer]:
+        - /url: http://127.0.0.1:8773/operators/fang/parts/front/054_F_R_EyeWhite.png
+      - link "F_R_Eye_1" [ref=e133] [cursor=pointer]:
+        - /url: http://127.0.0.1:8773/operators/fang/parts/front/055_F_R_Eye_1.png
+      - link "F_R_Eye_Anger" [ref=e135] [cursor=pointer]:
+        - /url: http://127.0.0.1:8773/operators/fang/parts/front/056_F_R_Eye_Anger.png
+      - link "F_R_Eye_Cry" [ref=e137] [cursor=pointer]:
+        - /url: http://127.0.0.1:8773/operators/fang/parts/front/057_F_R_Eye_Cry.png
+      - link "F_R_Eye_Gosh" [ref=e139] [cursor=pointer]:
+        - /url: http://127.0.0.1:8773/operators/fang/parts/front/058_F_R_Eye_Gosh.png
+      - link "F_R_Eye_Happy_Off" [ref=e141] [cursor=pointer]:
+        - /url: http://127.0.0.1:8773/operators/fang/parts/front/059_F_R_Eye_Happy_Off.png
+      - link "F_R_Eye_Off" [ref=e143] [cursor=pointer]:
+        - /url: http://127.0.0.1:8773/operators/fang/parts/front/060_F_R_Eye_Off.png
+      - link "F_R_Eye_Sad" [ref=e145] [cursor=pointer]:
+        - /url: http://127.0.0.1:8773/operators/fang/parts/front/061_F_R_Eye_Sad.png
+      - link "F_R_Eyebrow" [ref=e147] [cursor=pointer]:
+        - /url: http://127.0.0.1:8773/operators/fang/parts/front/062_F_R_Eyebrow.png
+      - link "F_R_Eyebrow_Happy" [ref=e149] [cursor=pointer]:
+        - /url: http://127.0.0.1:8773/operators/fang/parts/front/063_F_R_Eyebrow_Happy.png
+      - link "F_R_Eyebrow_1" [ref=e151] [cursor=pointer]:
+        - /url: http://127.0.0.1:8773/operators/fang/parts/front/064_F_R_Eyebrow_1.png
+      - link "F_R_Eyebrow_Anger" [ref=e153] [cursor=pointer]:
+        - /url: http://127.0.0.1:8773/operators/fang/parts/front/065_F_R_Eyebrow_Anger.png
+      - link "F_R_Eyebrow_Sad" [ref=e155] [cursor=pointer]:
+        - /url: http://127.0.0.1:8773/operators/fang/parts/front/066_F_R_Eyebrow_Sad.png
+      - link "F_R_Finger" [ref=e157] [cursor=pointer]:
+        - /url: http://127.0.0.1:8773/operators/fang/parts/front/067_F_R_Finger.png
+      - link "F_R_Foot" [ref=e159] [cursor=pointer]:
+        - /url: http://127.0.0.1:8773/operators/fang/parts/front/068_F_R_Foot.png
+      - link "F_R_Forearm" [ref=e161] [cursor=pointer]:
+        - /url: http://127.0.0.1:8773/operators/fang/parts/front/069_F_R_Forearm.png
+      - link "F_R_Hand" [ref=e163] [cursor=pointer]:
+        - /url: http://127.0.0.1:8773/operators/fang/parts/front/070_F_R_Hand.png
+      - link "F_R_IndexFinger" [ref=e165] [cursor=pointer]:
+        - /url: http://127.0.0.1:8773/operators/fang/parts/front/071_F_R_IndexFinger.png
+      - link "F_R_MiddleFinger" [ref=e167] [cursor=pointer]:
+        - /url: http://127.0.0.1:8773/operators/fang/parts/front/072_F_R_MiddleFinger.png
+      - link "F_R_Palm" [ref=e169] [cursor=pointer]:
+        - /url: http://127.0.0.1:8773/operators/fang/parts/front/073_F_R_Palm.png
+      - link "F_R_RingFinger" [ref=e171] [cursor=pointer]:
+        - /url: http://127.0.0.1:8773/operators/fang/parts/front/074_F_R_RingFinger.png
+      - link "F_R_TailFinger" [ref=e173] [cursor=pointer]:
+        - /url: http://127.0.0.1:8773/operators/fang/parts/front/075_F_R_TailFinger.png
+      - link "F_R_Thigh" [ref=e175] [cursor=pointer]:
+        - /url: http://127.0.0.1:8773/operators/fang/parts/front/076_F_R_Thigh.png
+      - link "F_R_Thumb" [ref=e177] [cursor=pointer]:
+        - /url: http://127.0.0.1:8773/operators/fang/parts/front/077_F_R_Thumb.png
+      - link "F_Skirt" [ref=e179] [cursor=pointer]:
+        - /url: http://127.0.0.1:8773/operators/fang/parts/front/078_F_Skirt.png
+      - link "F_Tail" [ref=e181] [cursor=pointer]:
+        - /url: http://127.0.0.1:8773/operators/fang/parts/front/079_F_Tail.png
+      - link "F_Weapon" [ref=e183] [cursor=pointer]:
+        - /url: http://127.0.0.1:8773/operators/fang/parts/front/080_F_Weapon.png
+  - generic [ref=e185]:
+    - text: 点击部件可查看原尺寸 PNG。来源：
+    - link "PRTS 干员模型" [ref=e186] [cursor=pointer]:
+      - /url: https://prts.wiki/w/%E8%8A%AC#干员模型
+    - text: ；素材权利归原权利人。

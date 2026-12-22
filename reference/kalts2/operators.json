@@ -1,0 +1,5 @@
+{
+  "kalts2": {"name":"凯尔希·思衡托","root":"./","wardrobe":"wardrobe/wardrobe.json","initialPreset":"clinic"},
+  "fang": {"name":"芬","root":"operators/fang/"},
+  "ansel": {"name":"安赛尔","root":"operators/ansel/"}
+}

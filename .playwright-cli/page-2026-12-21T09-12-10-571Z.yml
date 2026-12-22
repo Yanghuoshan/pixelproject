@@ -1,0 +1,35 @@
+- main [ref=e2]:
+  - generic [ref=e3]:
+    - generic [ref=e4]:
+      - text: CHARACTER LAB / FITTING ROOM
+      - heading "安赛尔 · 正面试衣间" [level=1] [ref=e5]
+    - link "返回拆件台" [ref=e6] [cursor=pointer]:
+      - /url: http://127.0.0.1:8773/?char=ansel&skin=%E9%BB%98%E8%AE%A4
+  - navigation [ref=e7]:
+    - generic [ref=e8]:
+      - text: 干员
+      - combobox "干员" [ref=e9] [cursor=pointer]:
+        - option "凯尔希·思衡托"
+        - option "芬"
+        - option "安赛尔" [selected]
+    - generic [ref=e10]:
+      - text: 基础皮肤
+      - combobox "基础皮肤" [ref=e11] [cursor=pointer]:
+        - option "默认" [selected]
+        - option "晚间咖啡店"
+        - option "悠然假日 HDm06"
+  - generic [ref=e12]:
+    - region "模型预览" [ref=e13]:
+      - generic [ref=e14]: FRONT / SPINE 3.8
+      - navigation [ref=e15]:
+        - generic [ref=e16]:
+          - text: 动作
+          - combobox "动作" [disabled] [ref=e17] [cursor=pointer]
+        - button "暂停" [disabled] [ref=e18] [cursor=pointer]
+    - complementary [ref=e19]:
+      - text: WARDROBE
+      - heading "本地搭配" [level=2] [ref=e20]
+      - heading "分件搭配" [level=2] [ref=e21]
+      - status [ref=e22]: 正在准备衣片…
+      - paragraph [ref=e23]: 分件搭配保留动作进度。切换基础皮肤会加载它自己的骨架与动作。
+  - generic [ref=e24]: 正面试衣 · 原骨骼与基础美术来自 PRTS；本地搭配不是游戏官方皮肤。

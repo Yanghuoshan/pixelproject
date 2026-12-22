@@ -1,16 +1,15 @@
 'use strict';
 const el = id => document.getElementById(id);
 const variant = el('variant'), anim = el('animation'), play = el('play'), stage = el('stage');
-const labels = {front:'正面', back:'背面', build:'基建'};
-let app, meta, parts, model, bounds, revision = 0, paused = false;
+let context, app, parts, model, bounds, revision = 0, paused = false;
 
 function gallery() {
-  const entries = parts[variant.value], term = el('filter').value.trim().toLowerCase();
+  const entries = parts[context.variantKey(variant.value)], term = el('filter').value.trim().toLowerCase();
   const list = entries.filter(entry => entry.name.toLowerCase().includes(term));
   el('parts').replaceChildren(...list.map(entry => {
     const link = document.createElement('a'), img = document.createElement('img'), label = document.createElement('span');
-    link.href = entry.file; link.target = '_blank'; link.rel = 'noopener';
-    img.src = entry.file; img.loading = 'lazy'; img.alt = ''; label.textContent = entry.name;
+    link.href = new URL(entry.file,context.root); link.target = '_blank'; link.rel = 'noopener';
+    img.src = link.href; img.loading = 'lazy'; img.alt = ''; label.textContent = entry.name;
     link.append(img,label); return link;
   }));
   el('count').textContent = `${list.length} / ${entries.length} 件`;
@@ -39,26 +38,29 @@ async function load() {
   paused = false; play.textContent = '暂停'; bounds = null; el('info').textContent = '正在加载本地骨骼…';
   try {
     if (!app) throw Error('需要启用 WebGL 才能播放动画，透明部件仍可浏览');
-    const stem = 'source/' + meta.skin['默认'][labels[key]].file;
-    const images = Object.fromEntries(await Promise.all([...new Set(parts[key].map(x => x.sheet))].map(async path => [path.split('/').pop(), await PIXI.Assets.load(path)])));
-    const [atlasFile, skeletonFile] = await Promise.all(['.atlas','.skel'].map(ext => fetch(stem+ext)));
+    const stem = context.stem(key), entries = parts[context.variantKey(key)];
+    const images = Object.fromEntries(await Promise.all([...new Set(entries.map(x=>x.sheet))].map(async path=>[path.split('/').pop(),await PIXI.Assets.load(new URL(path,context.root).href)])));
+    const [atlasFile,skeletonFile] = await Promise.all(['.atlas','.skel'].map(ext=>fetch(stem+ext)));
     if (!atlasFile.ok || !skeletonFile.ok) throw Error('骨骼或图集文件缺失');
-    const atlas = new PIXI.spine.TextureAtlas(await atlasFile.text(), (name, done) => done(images[name].baseTexture));
-    const parser = new PIXI.spine.SkeletonBinary(new PIXI.spine.AtlasAttachmentLoader(atlas));
-    const spineData = parser.readSkeletonData(new Uint8Array(await skeletonFile.arrayBuffer()));
+    const [text,bin] = await Promise.all([atlasFile.text(),skeletonFile.arrayBuffer()]);
     if (id !== revision) return;
-    model = new PIXI.spine.Spine(spineData); model.autoUpdate = false; app.stage.addChild(model);
+    model = Platform.parse(text,bin,name=>images[name].baseTexture,context.views[Platform.labels[key]].skin);
+    const spineData=model.skeleton.data; app.stage.addChild(model);
     const motions = spineData.animations.map(x => x.name);
     anim.replaceChildren(...motions.map(name => new Option(name,name)));
     anim.value = ['Idle','Relax','Default'].find(name => motions.includes(name)) || motions[0];
     selectMotion(); anim.disabled = play.disabled = false;
-    el('info').textContent = `Spine ${spineData.version} · ${spineData.bones.length} 根骨骼 · ${motions.length} 个动作 · ${parts[key].length} 个图集区域`;
+    el('info').textContent = `Spine ${spineData.version} · ${spineData.bones.length} 根骨骼 · ${motions.length} 个动作 · ${entries.length} 个图集区域`;
   } catch (err) { if (id === revision) el('info').textContent = '模型载入失败：' + err.message; }
 }
 
 async function init() {
-  const json = async path => { const response = await fetch(path); if (!response.ok) throw Error(path+': '+response.status); return response.json(); };
-  [meta,parts] = await Promise.all([json('source/meta.json'),json('parts/index.json')]);
+  context=await Platform.select();
+  parts=await Platform.json(new URL('parts/index.json',context.root));
+  el('heading').textContent=context.op.name+' · 模型拆件台'; document.title=el('heading').textContent;
+  el('source').href='https://prts.wiki/w/'+encodeURIComponent(context.op.name)+'#干员模型';
+  el('wardrobe').href=context.link('wardrobe/');
+  variant.replaceChildren(...Object.entries(Platform.labels).filter(([,label])=>context.views[label]).map(([key,label])=>new Option(label,key)));
   try {
     app = new PIXI.Application({backgroundAlpha:0,antialias:true,autoDensity:true,resolution:Math.min(devicePixelRatio,2)});
     stage.append(app.view);

@@ -1,0 +1,564 @@
+- main [ref=e2]:
+  - generic [ref=e3]:
+    - text: 模型拆件台 / CHAR_1052_KALTS2
+    - heading "凯尔希·思衡托" [level=1] [ref=e4]
+  - navigation [ref=e5]:
+    - generic [ref=e6]:
+      - text: 模型
+      - combobox "模型" [ref=e7]:
+        - option "战斗 · 正面" [selected]
+        - option "战斗 · 背面"
+        - option "基建"
+    - generic [ref=e8]:
+      - text: 动作
+      - combobox "动作" [disabled] [ref=e9]
+    - button "暂停" [disabled] [ref=e10] [cursor=pointer]
+  - status [ref=e13]: 正在加载本地骨骼…
+  - generic [ref=e14]:
+    - heading "透明部件" [level=2] [ref=e15]
+    - generic [ref=e16]:
+      - text: 筛选
+      - searchbox "筛选" [ref=e17]
+    - text: 268 / 268 件
+    - generic [ref=e18]:
+      - link "A/B_Back_Mac_A" [ref=e19] [cursor=pointer]:
+        - /url: parts/front/001_B_Back_Mac_A.png
+      - link "A/B_Back_Mac_B" [ref=e21] [cursor=pointer]:
+        - /url: parts/front/002_B_Back_Mac_B.png
+      - link "A/B_Back_Mac_Bule" [ref=e23] [cursor=pointer]:
+        - /url: parts/front/003_B_Back_Mac_Bule.png
+      - link "A/B_Back_Mac_Ca" [ref=e25] [cursor=pointer]:
+        - /url: parts/front/004_B_Back_Mac_Ca.png
+      - link "A/B_Back_Mac_Card" [ref=e27] [cursor=pointer]:
+        - /url: parts/front/005_B_Back_Mac_Card.png
+      - link "A/B_Back_Mac_Card_b" [ref=e29] [cursor=pointer]:
+        - /url: parts/front/006_B_Back_Mac_Card_b.png
+      - link "A/B_Back_Mac_Cs" [ref=e31] [cursor=pointer]:
+        - /url: parts/front/007_B_Back_Mac_Cs.png
+      - link "A/B_Back_Mac_D" [ref=e33] [cursor=pointer]:
+        - /url: parts/front/008_B_Back_Mac_D.png
+      - link "A/B_Back_Mac_Da" [ref=e35] [cursor=pointer]:
+        - /url: parts/front/009_B_Back_Mac_Da.png
+      - link "A/B_Back_Mac_Db" [ref=e37] [cursor=pointer]:
+        - /url: parts/front/010_B_Back_Mac_Db.png
+      - link "A/B_Back_Mac_Lroot" [ref=e39] [cursor=pointer]:
+        - /url: parts/front/011_B_Back_Mac_Lroot.png
+      - link "A/B_Back_Mac_Ra" [ref=e41] [cursor=pointer]:
+        - /url: parts/front/012_B_Back_Mac_Ra.png
+      - link "A/B_Back_Mac_Rb" [ref=e43] [cursor=pointer]:
+        - /url: parts/front/013_B_Back_Mac_Rb.png
+      - link "A/B_Back_Mac_Rc" [ref=e45] [cursor=pointer]:
+        - /url: parts/front/014_B_Back_Mac_Rc.png
+      - link "A/B_Back_Mac_Rd" [ref=e47] [cursor=pointer]:
+        - /url: parts/front/015_B_Back_Mac_Rd.png
+      - link "A/B_Back_Mac_Red" [ref=e49] [cursor=pointer]:
+        - /url: parts/front/016_B_Back_Mac_Red.png
+      - link "A/B_Body" [ref=e51] [cursor=pointer]:
+        - /url: parts/front/017_B_Body.png
+      - link "A/B_Chest" [ref=e53] [cursor=pointer]:
+        - /url: parts/front/018_B_Chest.png
+      - link "A/B_Collar" [ref=e55] [cursor=pointer]:
+        - /url: parts/front/019_B_Collar.png
+      - link "A/B_Green_line" [ref=e57] [cursor=pointer]:
+        - /url: parts/front/020_B_Green_line.png
+      - link "A/B_Hair" [ref=e59] [cursor=pointer]:
+        - /url: parts/front/021_B_Hair.png
+      - link "A/B_Hair_L_Braid" [ref=e61] [cursor=pointer]:
+        - /url: parts/front/022_B_Hair_L_Braid.png
+      - link "A/B_Hair_L_temple" [ref=e63] [cursor=pointer]:
+        - /url: parts/front/023_B_Hair_L_temple.png
+      - link "A/B_Hair_Light" [ref=e65] [cursor=pointer]:
+        - /url: parts/front/024_B_Hair_Light.png
+      - link "A/B_Hair_R_Braid" [ref=e67] [cursor=pointer]:
+        - /url: parts/front/025_B_Hair_R_Braid.png
+      - link "A/B_Hair_R_temple" [ref=e69] [cursor=pointer]:
+        - /url: parts/front/026_B_Hair_R_temple.png
+      - link "A/B_Hair_r" [ref=e71] [cursor=pointer]:
+        - /url: parts/front/027_B_Hair_r.png
+      - link "A/B_L_Arm" [ref=e73] [cursor=pointer]:
+        - /url: parts/front/028_B_L_Arm.png
+      - link "A/B_L_Calf" [ref=e75] [cursor=pointer]:
+        - /url: parts/front/029_B_L_Calf.png
+      - link "A/B_L_Ear" [ref=e77] [cursor=pointer]:
+        - /url: parts/front/030_B_L_Ear.png
+      - link "A/B_L_Finger" [ref=e79] [cursor=pointer]:
+        - /url: parts/front/031_B_L_Finger.png
+      - link "A/B_L_Finger_a" [ref=e81] [cursor=pointer]:
+        - /url: parts/front/032_B_L_Finger_a.png
+      - link "A/B_L_Finger_b" [ref=e83] [cursor=pointer]:
+        - /url: parts/front/033_B_L_Finger_b.png
+      - link "A/B_L_Finger_c" [ref=e85] [cursor=pointer]:
+        - /url: parts/front/034_B_L_Finger_c.png
+      - link "A/B_L_Finger_d" [ref=e87] [cursor=pointer]:
+        - /url: parts/front/035_B_L_Finger_d.png
+      - link "A/B_L_Finger_e" [ref=e89] [cursor=pointer]:
+        - /url: parts/front/036_B_L_Finger_e.png
+      - link "A/B_L_Fist" [ref=e91] [cursor=pointer]:
+        - /url: parts/front/037_B_L_Fist.png
+      - link "A/B_L_Foot" [ref=e93] [cursor=pointer]:
+        - /url: parts/front/038_B_L_Foot.png
+      - link "A/B_L_Foot_a" [ref=e95] [cursor=pointer]:
+        - /url: parts/front/039_B_L_Foot_a.png
+      - link "A/B_L_Forearm" [ref=e97] [cursor=pointer]:
+        - /url: parts/front/040_B_L_Forearm.png
+      - link "A/B_L_Forearm_a" [ref=e99] [cursor=pointer]:
+        - /url: parts/front/041_B_L_Forearm_a.png
+      - link "A/B_L_Forearm_b" [ref=e101] [cursor=pointer]:
+        - /url: parts/front/042_B_L_Forearm_b.png
+      - link "A/B_L_Forearm_bule" [ref=e103] [cursor=pointer]:
+        - /url: parts/front/043_B_L_Forearm_bule.png
+      - link "A/B_L_Hand" [ref=e105] [cursor=pointer]:
+        - /url: parts/front/044_B_L_Hand.png
+      - link "A/B_L_Leg" [ref=e107] [cursor=pointer]:
+        - /url: parts/front/045_B_L_Leg.png
+      - link "A/B_L_W_Hand" [ref=e109] [cursor=pointer]:
+        - /url: parts/front/046_B_L_W_Hand.png
+      - link "A/B_L_idle_Finger_a" [ref=e111] [cursor=pointer]:
+        - /url: parts/front/047_B_L_idle_Finger_a.png
+      - link "A/B_L_idle_Finger_b" [ref=e113] [cursor=pointer]:
+        - /url: parts/front/048_B_L_idle_Finger_b.png
+      - link "A/B_L_idle_Finger_c" [ref=e115] [cursor=pointer]:
+        - /url: parts/front/049_B_L_idle_Finger_c.png
+      - link "A/B_L_idle_Finger_d" [ref=e117] [cursor=pointer]:
+        - /url: parts/front/050_B_L_idle_Finger_d.png
+      - link "A/B_L_idle_Finger_e" [ref=e119] [cursor=pointer]:
+        - /url: parts/front/051_B_L_idle_Finger_e.png
+      - link "A/B_L_idle_Hand" [ref=e121] [cursor=pointer]:
+        - /url: parts/front/052_B_L_idle_Hand.png
+      - link "A/B_Neck" [ref=e123] [cursor=pointer]:
+        - /url: parts/front/053_B_Neck.png
+      - link "A/B_R_Arm" [ref=e125] [cursor=pointer]:
+        - /url: parts/front/054_B_R_Arm.png
+      - link "A/B_R_Calf" [ref=e127] [cursor=pointer]:
+        - /url: parts/front/055_B_R_Calf.png
+      - link "A/B_R_Ear" [ref=e129] [cursor=pointer]:
+        - /url: parts/front/056_B_R_Ear.png
+      - link "A/B_R_Finger_a" [ref=e131] [cursor=pointer]:
+        - /url: parts/front/057_B_R_Finger_a.png
+      - link "A/B_R_Finger_b" [ref=e133] [cursor=pointer]:
+        - /url: parts/front/058_B_R_Finger_b.png
+      - link "A/B_R_Finger_c" [ref=e135] [cursor=pointer]:
+        - /url: parts/front/059_B_R_Finger_c.png
+      - link "A/B_R_Finger_d" [ref=e137] [cursor=pointer]:
+        - /url: parts/front/060_B_R_Finger_d.png
+      - link "A/B_R_Finger_e" [ref=e139] [cursor=pointer]:
+        - /url: parts/front/061_B_R_Finger_e.png
+      - link "A/B_R_Fist" [ref=e141] [cursor=pointer]:
+        - /url: parts/front/062_B_R_Fist.png
+      - link "A/B_R_Foot" [ref=e143] [cursor=pointer]:
+        - /url: parts/front/063_B_R_Foot.png
+      - link "A/B_R_Foot_a" [ref=e145] [cursor=pointer]:
+        - /url: parts/front/064_B_R_Foot_a.png
+      - link "A/B_R_Forearm" [ref=e147] [cursor=pointer]:
+        - /url: parts/front/065_B_R_Forearm.png
+      - link "A/B_R_Forearm_a" [ref=e149] [cursor=pointer]:
+        - /url: parts/front/066_B_R_Forearm_a.png
+      - link "A/B_R_Forearm_b" [ref=e151] [cursor=pointer]:
+        - /url: parts/front/067_B_R_Forearm_b.png
+      - link "A/B_R_Forearm_bule" [ref=e153] [cursor=pointer]:
+        - /url: parts/front/068_B_R_Forearm_bule.png
+      - link "A/B_R_Forearm_c" [ref=e155] [cursor=pointer]:
+        - /url: parts/front/069_B_R_Forearm_c.png
+      - link "A/B_R_Forearm_d" [ref=e157] [cursor=pointer]:
+        - /url: parts/front/070_B_R_Forearm_d.png
+      - link "A/B_R_Hand" [ref=e159] [cursor=pointer]:
+        - /url: parts/front/071_B_R_Hand.png
+      - link "A/B_R_Leg" [ref=e161] [cursor=pointer]:
+        - /url: parts/front/072_B_R_Leg.png
+      - link "A/B_R_W_Finger" [ref=e163] [cursor=pointer]:
+        - /url: parts/front/073_B_R_W_Finger.png
+      - link "A/B_R_W_Finger_a" [ref=e165] [cursor=pointer]:
+        - /url: parts/front/074_B_R_W_Finger_a.png
+      - link "A/B_R_W_Finger_b" [ref=e167] [cursor=pointer]:
+        - /url: parts/front/075_B_R_W_Finger_b.png
+      - link "A/B_R_W_Hand" [ref=e169] [cursor=pointer]:
+        - /url: parts/front/076_B_R_W_Hand.png
+      - link "A/B_Rhombus_Line" [ref=e171] [cursor=pointer]:
+        - /url: parts/front/077_B_Rhombus_Line.png
+      - link "A/B_Skirt" [ref=e173] [cursor=pointer]:
+        - /url: parts/front/078_B_Skirt.png
+      - link "A/B_Skirt_L" [ref=e175] [cursor=pointer]:
+        - /url: parts/front/079_B_Skirt_L.png
+      - link "A/B_Skirt_Lback" [ref=e177] [cursor=pointer]:
+        - /url: parts/front/080_B_Skirt_Lback.png
+      - link "A/B_Skirt_R" [ref=e179] [cursor=pointer]:
+        - /url: parts/front/081_B_Skirt_R.png
+      - link "A/B_Skirt_back" [ref=e181] [cursor=pointer]:
+        - /url: parts/front/082_B_Skirt_back.png
+      - link "A/B_Waist" [ref=e183] [cursor=pointer]:
+        - /url: parts/front/083_B_Waist.png
+      - link "A/B_Weapon_A" [ref=e185] [cursor=pointer]:
+        - /url: parts/front/084_B_Weapon_A.png
+      - link "A/B_Weapon_B" [ref=e187] [cursor=pointer]:
+        - /url: parts/front/085_B_Weapon_B.png
+      - link "A/B_Weapon_C" [ref=e189] [cursor=pointer]:
+        - /url: parts/front/086_B_Weapon_C.png
+      - link "A/Crystal_Body" [ref=e191] [cursor=pointer]:
+        - /url: parts/front/087_Crystal_Body.png
+      - link "A/Crystal_Body_a" [ref=e193] [cursor=pointer]:
+        - /url: parts/front/088_Crystal_Body_a.png
+      - link "A/Crystal_Head" [ref=e195] [cursor=pointer]:
+        - /url: parts/front/089_Crystal_Head.png
+      - link "A/Crystal_Neck" [ref=e197] [cursor=pointer]:
+        - /url: parts/front/090_Crystal_Neck.png
+      - link "A/Crystal_Tail_a" [ref=e199] [cursor=pointer]:
+        - /url: parts/front/091_Crystal_Tail_a.png
+      - link "A/Crystal__Tail_b" [ref=e201] [cursor=pointer]:
+        - /url: parts/front/092_Crystal__Tail_b.png
+      - link "A/Crystal__Tail_c" [ref=e203] [cursor=pointer]:
+        - /url: parts/front/093_Crystal__Tail_c.png
+      - link "A/Crystal__Tail_d" [ref=e205] [cursor=pointer]:
+        - /url: parts/front/094_Crystal__Tail_d.png
+      - link "A/Crystal__Tail_e" [ref=e207] [cursor=pointer]:
+        - /url: parts/front/095_Crystal__Tail_e.png
+      - link "A/Crystal__Tail_f" [ref=e209] [cursor=pointer]:
+        - /url: parts/front/096_Crystal__Tail_f.png
+      - link "A/Crystal__Tail_g" [ref=e211] [cursor=pointer]:
+        - /url: parts/front/097_Crystal__Tail_g.png
+      - link "A/Crystal__Tail_h" [ref=e213] [cursor=pointer]:
+        - /url: parts/front/098_Crystal__Tail_h.png
+      - link "A/F_Back_Mac_A" [ref=e215] [cursor=pointer]:
+        - /url: parts/front/099_F_Back_Mac_A.png
+      - link "A/F_Back_Mac_B" [ref=e217] [cursor=pointer]:
+        - /url: parts/front/100_F_Back_Mac_B.png
+      - link "A/F_Back_Mac_C" [ref=e219] [cursor=pointer]:
+        - /url: parts/front/101_F_Back_Mac_C.png
+      - link "A/F_Back_Mac_Card" [ref=e221] [cursor=pointer]:
+        - /url: parts/front/102_F_Back_Mac_Card.png
+      - link "A/F_Back_Mac_Card_a" [ref=e223] [cursor=pointer]:
+        - /url: parts/front/103_F_Back_Mac_Card_a.png
+      - link "A/F_Back_Mac_Card_b" [ref=e225] [cursor=pointer]:
+        - /url: parts/front/104_F_Back_Mac_Card_b.png
+      - link "A/F_Back_Mac_Card_f" [ref=e227] [cursor=pointer]:
+        - /url: parts/front/105_F_Back_Mac_Card_f.png
+      - link "A/F_Back_Mac_Cc" [ref=e229] [cursor=pointer]:
+        - /url: parts/front/106_F_Back_Mac_Cc.png
+      - link "A/F_Back_Mac_D" [ref=e231] [cursor=pointer]:
+        - /url: parts/front/107_F_Back_Mac_D.png
+      - link "A/F_Back_Mac_Da" [ref=e233] [cursor=pointer]:
+        - /url: parts/front/108_F_Back_Mac_Da.png
+      - link "A/F_Back_Mac_E" [ref=e235] [cursor=pointer]:
+        - /url: parts/front/109_F_Back_Mac_E.png
+      - link "A/F_Back_Mac_F" [ref=e237] [cursor=pointer]:
+        - /url: parts/front/110_F_Back_Mac_F.png
+      - link "A/F_Back_Mac_Fa" [ref=e239] [cursor=pointer]:
+        - /url: parts/front/111_F_Back_Mac_Fa.png
+      - link "A/F_Back_Mac_Ra" [ref=e241] [cursor=pointer]:
+        - /url: parts/front/112_F_Back_Mac_Ra.png
+      - link "A/F_Back_Mac_Rb" [ref=e243] [cursor=pointer]:
+        - /url: parts/front/113_F_Back_Mac_Rb.png
+      - link "A/F_Back_Mac_Rc" [ref=e245] [cursor=pointer]:
+        - /url: parts/front/114_F_Back_Mac_Rc.png
+      - link "A/F_Back_Mac_Rd" [ref=e247] [cursor=pointer]:
+        - /url: parts/front/115_F_Back_Mac_Rd.png
+      - link "A/F_Belly" [ref=e249] [cursor=pointer]:
+        - /url: parts/front/116_F_Belly.png
+      - link "A/F_Belt" [ref=e251] [cursor=pointer]:
+        - /url: parts/front/117_F_Belt.png
+      - link "A/F_Belt_g" [ref=e253] [cursor=pointer]:
+        - /url: parts/front/118_F_Belt_g.png
+      - link "A/F_Chest" [ref=e255] [cursor=pointer]:
+        - /url: parts/front/119_F_Chest.png
+      - link "A/F_Coat_arm" [ref=e257] [cursor=pointer]:
+        - /url: parts/front/120_F_Coat_arm.png
+      - link "A/F_Face" [ref=e259] [cursor=pointer]:
+        - /url: parts/front/121_F_Face.png
+      - link "A/F_G_Light" [ref=e261] [cursor=pointer]:
+        - /url: parts/front/122_F_G_Light.png
+      - link "A/F_G_Light_C" [ref=e263] [cursor=pointer]:
+        - /url: parts/front/123_F_G_Light_C.png
+      - link "A/F_Green_line" [ref=e265] [cursor=pointer]:
+        - /url: parts/front/124_F_Green_line.png
+      - link "A/F_Hair_Back" [ref=e267] [cursor=pointer]:
+        - /url: parts/front/125_F_Hair_Back.png
+      - link "A/F_Hair_Bangs_a" [ref=e269] [cursor=pointer]:
+        - /url: parts/front/126_F_Hair_Bangs_a.png
+      - link "A/F_Hair_Bangs_b" [ref=e271] [cursor=pointer]:
+        - /url: parts/front/127_F_Hair_Bangs_b.png
+      - link "A/F_Hair_Bangs_c" [ref=e273] [cursor=pointer]:
+        - /url: parts/front/128_F_Hair_Bangs_c.png
+      - link "A/F_Hair_Bangs_e" [ref=e275] [cursor=pointer]:
+        - /url: parts/front/129_F_Hair_Bangs_e.png
+      - link "A/F_Hair_L_Braid" [ref=e277] [cursor=pointer]:
+        - /url: parts/front/130_F_Hair_L_Braid.png
+      - link "A/F_Hair_L_Temple" [ref=e279] [cursor=pointer]:
+        - /url: parts/front/131_F_Hair_L_Temple.png
+      - link "A/F_Hair_L_Temple_d" [ref=e281] [cursor=pointer]:
+        - /url: parts/front/132_F_Hair_L_Temple_d.png
+      - link "A/F_Hair_Light" [ref=e283] [cursor=pointer]:
+        - /url: parts/front/133_F_Hair_Light.png
+      - link "A/F_Hair_R_Braid" [ref=e285] [cursor=pointer]:
+        - /url: parts/front/134_F_Hair_R_Braid.png
+      - link "A/F_Hair_R_Temple_d" [ref=e287] [cursor=pointer]:
+        - /url: parts/front/135_F_Hair_R_Temple_d.png
+      - link "A/F_Hair_Raa" [ref=e289] [cursor=pointer]:
+        - /url: parts/front/136_F_Hair_Raa.png
+      - link "A/F_Hair_Top" [ref=e291] [cursor=pointer]:
+        - /url: parts/front/137_F_Hair_Top.png
+      - link "A/F_Inter_Light" [ref=e293] [cursor=pointer]:
+        - /url: parts/front/138_F_Inter_Light.png
+      - link "A/F_L_Arm" [ref=e295] [cursor=pointer]:
+        - /url: parts/front/139_F_L_Arm.png
+      - link "A/F_L_Body_a" [ref=e297] [cursor=pointer]:
+        - /url: parts/front/140_F_L_Body_a.png
+      - link "A/F_L_Body_b" [ref=e299] [cursor=pointer]:
+        - /url: parts/front/141_F_L_Body_b.png
+      - link "A/F_L_Calf" [ref=e301] [cursor=pointer]:
+        - /url: parts/front/142_F_L_Calf.png
+      - link "A/F_L_Calf_a" [ref=e303] [cursor=pointer]:
+        - /url: parts/front/143_F_L_Calf_a.png
+      - link "A/F_L_Collar" [ref=e305] [cursor=pointer]:
+        - /url: parts/front/144_F_L_Collar.png
+      - link "A/F_L_Ear" [ref=e307] [cursor=pointer]:
+        - /url: parts/front/145_F_L_Ear.png
+      - link "A/F_L_Ear_a" [ref=e309] [cursor=pointer]:
+        - /url: parts/front/146_F_L_Ear_a.png
+      - link "A/F_L_Eye" [ref=e311] [cursor=pointer]:
+        - /url: parts/front/147_F_L_Eye.png
+      - link "A/F_L_Eye_Close" [ref=e313] [cursor=pointer]:
+        - /url: parts/front/148_F_L_Eye_Close.png
+      - link "A/F_L_Eye_Close_a" [ref=e315] [cursor=pointer]:
+        - /url: parts/front/149_F_L_Eye_Close_a.png
+      - link "A/F_L_Eye_a" [ref=e317] [cursor=pointer]:
+        - /url: parts/front/150_F_L_Eye_a.png
+      - link "A/F_L_Eye_close_D" [ref=e319] [cursor=pointer]:
+        - /url: parts/front/151_F_L_Eye_close_D.png
+      - link "A/F_L_Eye_d" [ref=e321] [cursor=pointer]:
+        - /url: parts/front/152_F_L_Eye_d.png
+      - link "A/F_L_Eyeball" [ref=e323] [cursor=pointer]:
+        - /url: parts/front/153_F_L_Eyeball.png
+      - link "A/F_L_Eyebrow" [ref=e325] [cursor=pointer]:
+        - /url: parts/front/154_F_L_Eyebrow.png
+      - link "A/F_L_Eyewhite" [ref=e327] [cursor=pointer]:
+        - /url: parts/front/155_F_L_Eyewhite.png
+      - link "A/F_L_Finger_a" [ref=e329] [cursor=pointer]:
+        - /url: parts/front/156_F_L_Finger_a.png
+      - link "A/F_L_Finger_b" [ref=e331] [cursor=pointer]:
+        - /url: parts/front/157_F_L_Finger_b.png
+      - link "A/F_L_Finger_c" [ref=e333] [cursor=pointer]:
+        - /url: parts/front/158_F_L_Finger_c.png
+      - link "A/F_L_Finger_d" [ref=e335] [cursor=pointer]:
+        - /url: parts/front/159_F_L_Finger_d.png
+      - link "A/F_L_Finger_e" [ref=e337] [cursor=pointer]:
+        - /url: parts/front/160_F_L_Finger_e.png
+      - link "A/F_L_Fist" [ref=e339] [cursor=pointer]:
+        - /url: parts/front/161_F_L_Fist.png
+      - link "A/F_L_Foot" [ref=e341] [cursor=pointer]:
+        - /url: parts/front/162_F_L_Foot.png
+      - link "A/F_L_Forearm" [ref=e343] [cursor=pointer]:
+        - /url: parts/front/163_F_L_Forearm.png
+      - link "A/F_L_Forearm_a" [ref=e345] [cursor=pointer]:
+        - /url: parts/front/164_F_L_Forearm_a.png
+      - link "A/F_L_Forearm_b" [ref=e347] [cursor=pointer]:
+        - /url: parts/front/165_F_L_Forearm_b.png
+      - link "A/F_L_Forearm_c" [ref=e349] [cursor=pointer]:
+        - /url: parts/front/166_F_L_Forearm_c.png
+      - link "A/F_L_Forearm_s" [ref=e351] [cursor=pointer]:
+        - /url: parts/front/167_F_L_Forearm_s.png
+      - link "A/F_L_Forearm_v" [ref=e353] [cursor=pointer]:
+        - /url: parts/front/168_F_L_Forearm_v.png
+      - link "A/F_L_Hand" [ref=e355] [cursor=pointer]:
+        - /url: parts/front/169_F_L_Hand.png
+      - link "A/F_L_Leg" [ref=e357] [cursor=pointer]:
+        - /url: parts/front/170_F_L_Leg.png
+      - link "A/F_L_Skirt" [ref=e359] [cursor=pointer]:
+        - /url: parts/front/171_F_L_Skirt.png
+      - link "A/F_L_Tape" [ref=e361] [cursor=pointer]:
+        - /url: parts/front/172_F_L_Tape.png
+      - link "A/F_L_W_Hand" [ref=e363] [cursor=pointer]:
+        - /url: parts/front/173_F_L_W_Hand.png
+      - link "A/F_Mouth" [ref=e365] [cursor=pointer]:
+        - /url: parts/front/174_F_Mouth.png
+      - link "A/F_Mouth_O" [ref=e367] [cursor=pointer]:
+        - /url: parts/front/175_F_Mouth_O.png
+      - link "A/F_Mouth_Smile" [ref=e369] [cursor=pointer]:
+        - /url: parts/front/176_F_Mouth_Smile.png
+      - link "A/F_Mouth_anger" [ref=e371] [cursor=pointer]:
+        - /url: parts/front/177_F_Mouth_anger.png
+      - link "A/F_R_Arm" [ref=e373] [cursor=pointer]:
+        - /url: parts/front/178_F_R_Arm.png
+      - link "A/F_R_Arm_b" [ref=e375] [cursor=pointer]:
+        - /url: parts/front/179_F_R_Arm_b.png
+      - link "A/F_R_Calf" [ref=e377] [cursor=pointer]:
+        - /url: parts/front/180_F_R_Calf.png
+      - link "A/F_R_Calf_a" [ref=e379] [cursor=pointer]:
+        - /url: parts/front/181_F_R_Calf_a.png
+      - link "A/F_R_Collar" [ref=e381] [cursor=pointer]:
+        - /url: parts/front/182_F_R_Collar.png
+      - link "A/F_R_Ear" [ref=e383] [cursor=pointer]:
+        - /url: parts/front/183_F_R_Ear.png
+      - link "A/F_R_Eye" [ref=e385] [cursor=pointer]:
+        - /url: parts/front/184_F_R_Eye.png
+      - link "A/F_R_Eye_Close" [ref=e387] [cursor=pointer]:
+        - /url: parts/front/185_F_R_Eye_Close.png
+      - link "A/F_R_Eye_a" [ref=e389] [cursor=pointer]:
+        - /url: parts/front/186_F_R_Eye_a.png
+      - link "A/F_R_Eye_d" [ref=e391] [cursor=pointer]:
+        - /url: parts/front/187_F_R_Eye_d.png
+      - link "A/F_R_Eyeball" [ref=e393] [cursor=pointer]:
+        - /url: parts/front/188_F_R_Eyeball.png
+      - link "A/F_R_Eyewhite" [ref=e395] [cursor=pointer]:
+        - /url: parts/front/189_F_R_Eyewhite.png
+      - link "A/F_R_Finger_a" [ref=e397] [cursor=pointer]:
+        - /url: parts/front/190_F_R_Finger_a.png
+      - link "A/F_R_Finger_b" [ref=e399] [cursor=pointer]:
+        - /url: parts/front/191_F_R_Finger_b.png
+      - link "A/F_R_Finger_c" [ref=e401] [cursor=pointer]:
+        - /url: parts/front/192_F_R_Finger_c.png
+      - link "A/F_R_Finger_d" [ref=e403] [cursor=pointer]:
+        - /url: parts/front/193_F_R_Finger_d.png
+      - link "A/F_R_Finger_e" [ref=e405] [cursor=pointer]:
+        - /url: parts/front/194_F_R_Finger_e.png
+      - link "A/F_R_Fist" [ref=e407] [cursor=pointer]:
+        - /url: parts/front/195_F_R_Fist.png
+      - link "A/F_R_Fist_fin" [ref=e409] [cursor=pointer]:
+        - /url: parts/front/196_F_R_Fist_fin.png
+      - link "A/F_R_Foot" [ref=e411] [cursor=pointer]:
+        - /url: parts/front/197_F_R_Foot.png
+      - link "A/F_R_Forearm" [ref=e413] [cursor=pointer]:
+        - /url: parts/front/198_F_R_Forearm.png
+      - link "A/F_R_Forearm_a" [ref=e415] [cursor=pointer]:
+        - /url: parts/front/199_F_R_Forearm_a.png
+      - link "A/F_R_Forearm_b" [ref=e417] [cursor=pointer]:
+        - /url: parts/front/200_F_R_Forearm_b.png
+      - link "A/F_R_Forearm_c" [ref=e419] [cursor=pointer]:
+        - /url: parts/front/201_F_R_Forearm_c.png
+      - link "A/F_R_Forearm_cs" [ref=e421] [cursor=pointer]:
+        - /url: parts/front/202_F_R_Forearm_cs.png
+      - link "A/F_R_Forearm_down" [ref=e423] [cursor=pointer]:
+        - /url: parts/front/203_F_R_Forearm_down.png
+      - link "A/F_R_Forearm_r" [ref=e425] [cursor=pointer]:
+        - /url: parts/front/204_F_R_Forearm_r.png
+      - link "A/F_R_Hand" [ref=e427] [cursor=pointer]:
+        - /url: parts/front/205_F_R_Hand.png
+      - link "A/F_R_Leg" [ref=e429] [cursor=pointer]:
+        - /url: parts/front/206_F_R_Leg.png
+      - link "A/F_R_W_Finger" [ref=e431] [cursor=pointer]:
+        - /url: parts/front/207_F_R_W_Finger.png
+      - link "A/F_R_W_Hand" [ref=e433] [cursor=pointer]:
+        - /url: parts/front/208_F_R_W_Hand.png
+      - link "A/F_R_idle_Finger_b" [ref=e435] [cursor=pointer]:
+        - /url: parts/front/209_F_R_idle_Finger_b.png
+      - link "A/F_R_idle_Finger_c" [ref=e437] [cursor=pointer]:
+        - /url: parts/front/210_F_R_idle_Finger_c.png
+      - link "A/F_R_idle_Finger_d" [ref=e439] [cursor=pointer]:
+        - /url: parts/front/211_F_R_idle_Finger_d.png
+      - link "A/F_R_idle_Finger_e" [ref=e441] [cursor=pointer]:
+        - /url: parts/front/212_F_R_idle_Finger_e.png
+      - link "A/F_R_idle_Hand" [ref=e443] [cursor=pointer]:
+        - /url: parts/front/213_F_R_idle_Hand.png
+      - link "A/F_Skill_Crysta" [ref=e445] [cursor=pointer]:
+        - /url: parts/front/214_F_Skill_Crysta.png
+      - link "A/F_Skirt_Back" [ref=e447] [cursor=pointer]:
+        - /url: parts/front/215_F_Skirt_Back.png
+      - link "A/F_Waist" [ref=e449] [cursor=pointer]:
+        - /url: parts/front/216_F_Waist.png
+      - link "A/F_Waist_skirt" [ref=e451] [cursor=pointer]:
+        - /url: parts/front/217_F_Waist_skirt.png
+      - link "A/F_Wepaon_A" [ref=e453] [cursor=pointer]:
+        - /url: parts/front/218_F_Wepaon_A.png
+      - link "A/F_Wepaon_A_Cc" [ref=e455] [cursor=pointer]:
+        - /url: parts/front/219_F_Wepaon_A_Cc.png
+      - link "A/F_Wepaon_A_am" [ref=e457] [cursor=pointer]:
+        - /url: parts/front/220_F_Wepaon_A_am.png
+      - link "A/F_Wepaon_A_tr" [ref=e459] [cursor=pointer]:
+        - /url: parts/front/221_F_Wepaon_A_tr.png
+      - link "A/F_Wepaon_Aa" [ref=e461] [cursor=pointer]:
+        - /url: parts/front/222_F_Wepaon_Aa.png
+      - link "A/F_Wepaon_Au" [ref=e463] [cursor=pointer]:
+        - /url: parts/front/223_F_Wepaon_Au.png
+      - link "A/F_Wepaon_B" [ref=e465] [cursor=pointer]:
+        - /url: parts/front/224_F_Wepaon_B.png
+      - link "A/F_Wepaon_B_am" [ref=e467] [cursor=pointer]:
+        - /url: parts/front/225_F_Wepaon_B_am.png
+      - link "A/F_Wepaon_B_tr" [ref=e469] [cursor=pointer]:
+        - /url: parts/front/226_F_Wepaon_B_tr.png
+      - link "A/F_Wepaon_Bb" [ref=e471] [cursor=pointer]:
+        - /url: parts/front/227_F_Wepaon_Bb.png
+      - link "A/F_Wepaon_Bc" [ref=e473] [cursor=pointer]:
+        - /url: parts/front/228_F_Wepaon_Bc.png
+      - link "A/F_Wepaon_Bd" [ref=e475] [cursor=pointer]:
+        - /url: parts/front/229_F_Wepaon_Bd.png
+      - link "B/Crystal_Eye_Light" [ref=e477] [cursor=pointer]:
+        - /url: parts/front/230_Crystal_Eye_Light.png
+      - link "B/Machine_Arm" [ref=e479] [cursor=pointer]:
+        - /url: parts/front/231_Machine_Arm.png
+      - link "B/Machine_Arm_a" [ref=e481] [cursor=pointer]:
+        - /url: parts/front/232_Machine_Arm_a.png
+      - link "B/Machine_Arm_as" [ref=e483] [cursor=pointer]:
+        - /url: parts/front/233_Machine_Arm_as.png
+      - link "B/Machine_Arm_b" [ref=e485] [cursor=pointer]:
+        - /url: parts/front/234_Machine_Arm_b.png
+      - link "B/Machine_Arm_line" [ref=e487] [cursor=pointer]:
+        - /url: parts/front/235_Machine_Arm_line.png
+      - link "B/Machine_Arm_line_a" [ref=e489] [cursor=pointer]:
+        - /url: parts/front/236_Machine_Arm_line_a.png
+      - link "B/Machine_Arm_line_e" [ref=e491] [cursor=pointer]:
+        - /url: parts/front/237_Machine_Arm_line_e.png
+      - link "B/Machine_Black" [ref=e493] [cursor=pointer]:
+        - /url: parts/front/238_Machine_Black.png
+      - link "B/Machine_Black_line" [ref=e495] [cursor=pointer]:
+        - /url: parts/front/239_Machine_Black_line.png
+      - link "B/Machine_Body" [ref=e497] [cursor=pointer]:
+        - /url: parts/front/240_Machine_Body.png
+      - link "B/Machine_Body_Line" [ref=e499] [cursor=pointer]:
+        - /url: parts/front/241_Machine_Body_Line.png
+      - link "B/Machine_Body_a" [ref=e501] [cursor=pointer]:
+        - /url: parts/front/242_Machine_Body_a.png
+      - link "B/Machine_Body_b" [ref=e503] [cursor=pointer]:
+        - /url: parts/front/243_Machine_Body_b.png
+      - link "B/Machine_Body_bb" [ref=e505] [cursor=pointer]:
+        - /url: parts/front/244_Machine_Body_bb.png
+      - link "B/Machine_Body_c" [ref=e507] [cursor=pointer]:
+        - /url: parts/front/245_Machine_Body_c.png
+      - link "B/Machine_Body_d" [ref=e509] [cursor=pointer]:
+        - /url: parts/front/246_Machine_Body_d.png
+      - link "B/Machine_Body_e" [ref=e511] [cursor=pointer]:
+        - /url: parts/front/247_Machine_Body_e.png
+      - link "B/Machine_Body_f" [ref=e513] [cursor=pointer]:
+        - /url: parts/front/248_Machine_Body_f.png
+      - link "B/Machine_Body_g" [ref=e515] [cursor=pointer]:
+        - /url: parts/front/249_Machine_Body_g.png
+      - link "B/Machine_Head" [ref=e517] [cursor=pointer]:
+        - /url: parts/front/250_Machine_Head.png
+      - link "B/Machine_Head_a" [ref=e519] [cursor=pointer]:
+        - /url: parts/front/251_Machine_Head_a.png
+      - link "B/Machine_Light_y" [ref=e521] [cursor=pointer]:
+        - /url: parts/front/252_Machine_Light_y.png
+      - link "B/Machine_R_Arm" [ref=e523] [cursor=pointer]:
+        - /url: parts/front/253_Machine_R_Arm.png
+      - link "B/Machine_R_Arm_a" [ref=e525] [cursor=pointer]:
+        - /url: parts/front/254_Machine_R_Arm_a.png
+      - link "B/Machine_R_Arm_b" [ref=e527] [cursor=pointer]:
+        - /url: parts/front/255_Machine_R_Arm_b.png
+      - link "B/Machine_R_Arm_bs" [ref=e529] [cursor=pointer]:
+        - /url: parts/front/256_Machine_R_Arm_bs.png
+      - link "B/Machine_R_Arm_line" [ref=e531] [cursor=pointer]:
+        - /url: parts/front/257_Machine_R_Arm_line.png
+      - link "B/Machine_Red" [ref=e533] [cursor=pointer]:
+        - /url: parts/front/258_Machine_Red.png
+      - link "B/Machine_Red_a" [ref=e535] [cursor=pointer]:
+        - /url: parts/front/259_Machine_Red_a.png
+      - link "B/Machine_Red_b" [ref=e537] [cursor=pointer]:
+        - /url: parts/front/260_Machine_Red_b.png
+      - link "B/Machine_Red_c" [ref=e539] [cursor=pointer]:
+        - /url: parts/front/261_Machine_Red_c.png
+      - link "B/Machine_Red_d" [ref=e541] [cursor=pointer]:
+        - /url: parts/front/262_Machine_Red_d.png
+      - link "B/Machine_Tail" [ref=e543] [cursor=pointer]:
+        - /url: parts/front/263_Machine_Tail.png
+      - link "B/Machine_Tail_a" [ref=e545] [cursor=pointer]:
+        - /url: parts/front/264_Machine_Tail_a.png
+      - link "B/Machine_Tail_b" [ref=e547] [cursor=pointer]:
+        - /url: parts/front/265_Machine_Tail_b.png
+      - link "B/Machine_Tail_c" [ref=e549] [cursor=pointer]:
+        - /url: parts/front/266_Machine_Tail_c.png
+      - link "B/Machine_Tail_d" [ref=e551] [cursor=pointer]:
+        - /url: parts/front/267_Machine_Tail_d.png
+      - link "B/Machine_Tail_e" [ref=e553] [cursor=pointer]:
+        - /url: parts/front/268_Machine_Tail_e.png
+  - generic [ref=e555]:
+    - text: 点击部件可查看原尺寸 PNG。素材来源：
+    - link "PRTS 干员模型" [ref=e556] [cursor=pointer]:
+      - /url: https://prts.wiki/w/凯尔希·思衡托#干员模型
+    - text: ；角色素材权利归原权利人。基建贴图依网页提供的 680 像素版本按原图集坐标还原。
