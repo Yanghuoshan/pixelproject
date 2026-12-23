@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>像素衣橱 · 256</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --ink: #181624;
+    --panel: #242234;
+    --line: #46425b;
+    --text: #f5f2fe;
+    --muted: #b8b3ce;
+    --mint: #87edcf;
+    --lilac: #cbb3ff;
+    --height: 512px;
+    font: 15px/1.5 system-ui, "Microsoft YaHei", sans-serif;
+    color: var(--text);
+    background: var(--ink);
+  }
+  * { box-sizing: border-box }
+  [hidden] { display: none !important }
+  body, figure, h1, h2, p { margin: 0 }
+  body {
+    min-height: 100vh;
+    background: radial-gradient(ellipse at 30% 5%, #30274388, transparent 64%);
+  }
+  button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 1px solid transparent;
+    border-radius: 5px;
+    padding: 0;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  button:disabled { opacity: .45; cursor: default }
+  button:enabled:hover { border-color: var(--lilac); background-color: #403952 }
+  button:focus-visible, [tabindex]:focus-visible { outline: 2px solid #ffda83; outline-offset: 2px }
+  canvas { display: block; image-rendering: pixelated }
+  svg { display: block; flex: none }
+  main { max-width: 1040px; margin: auto; padding: 26px 24px 32px }
+  header, .brand, .bar, .zoom, .swatches, .section-title, .tabs {
+    display: flex;
+    align-items: center;
+  }
+  header, .bar, .section-title { justify-content: space-between }
+  header { gap: 12px; margin-bottom: 20px }
+  .brand { gap: 14px }
+  h1 { font-size: 25px; line-height: 1.2; letter-spacing: .11em }
+  .meta { color: var(--muted); font: 12px/1.4 ui-monospace, Consolas, monospace }
+  .brand .meta { margin-top: 4px; letter-spacing: .09em }
+  #download {
+    display: flex; align-items: center; gap: 9px;
+    padding: 10px 19px; font-weight: 750; color: #102c2b;
+    background: var(--mint); box-shadow: 0 3px #3c877b;
+  }
+  #download:enabled:hover { background: #adffe6; border-color: #adffe6 }
+  #download:active { transform: translateY(2px); box-shadow: 0 1px #3c877b }
+  .workspace {
+    display: grid; gap: 18px; grid-template-columns: 1fr 1.1fr; align-items: start;
+  }
+  .panel {
+    min-width: 0; background: var(--panel); border: 1px solid var(--line);
+    border-radius: 10px; box-shadow: 0 4px 0 #100f1b;
+  }
+  figure { position: sticky; top: 12px }
+  .bar { min-height: 46px; gap: 10px; padding: 7px 15px; font-size: 14px }
+  .bar strong { font-weight: 650 }
+  .zoom { gap: 3px; font: bold 14px/1 Consolas, monospace }
+  .zoom button { width: 32px; height: 30px; font-size: 18px }
+  #auto { width: auto; margin-right: 5px; padding: 0 8px; font: 13px system-ui }
+  #auto[aria-pressed=true] { color: var(--mint); background: #304343 }
+  #factor { min-width: 28px; text-align: center }
+  #stage {
+    display: flex; overflow: auto; position: relative; height: var(--height);
+    box-sizing: content-box; border-block: 1px solid var(--line);
+    background: repeating-conic-gradient(#605a74 0 25%, #59536d 0 50%) 50% / 24px 24px;
+    scrollbar-color: #8a819d #342f46;
+  }
+  #stage[data-bg=night] { background: #151624 }
+  #stage[data-bg=day] { background: #eee9df }
+  /* Hide empty side margins at high zoom. The exported canvas always stays square. */
+  #frame { margin: auto; overflow: hidden; flex: none }
+  #preview { max-width: none }
+  .swatches { gap: 9px }
+  .swatches button { width: 24px; height: 24px; border: 2px solid var(--panel); box-shadow: 0 0 0 1px #736b87 }
+  .swatches button[aria-pressed=true] { box-shadow: 0 0 0 2px var(--mint) }
+  .swatches [data-color=grid] { background: repeating-conic-gradient(#afa8c1 0 25%, #6a6283 0 50%) 50% / 12px 12px }
+  .swatches [data-color=night] { background: #151624 }
+  .swatches [data-color=day] { background: #eee9df }
+  .swatches button:hover { outline: 1px solid var(--lilac); outline-offset: 3px }
+  .tabs { border-bottom: 1px solid var(--line); padding: 0 18px; gap: 12px }
+  .tabs button {
+    padding: 13px 12px 11px;
+    border: 0; border-bottom: 3px solid transparent; border-radius: 0;
+    font-weight: 650; color: var(--muted);
+  }
+  .tabs button[aria-pressed=true] { border-color: var(--mint); color: var(--mint) }
+  .section-title { gap: 10px; margin-bottom: 12px }
+  h2 { font-size: 15px; font-weight: 650; letter-spacing: .05em }
+  #outfits, #parts { padding: 20px }
+  #presets { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 9px }
+  #presets button {
+    display: grid; justify-items: center; overflow: hidden; gap: 6px; padding-bottom: 7px;
+    font-size: 14px; border-color: var(--line); background: #302d41;
+  }
+  #presets button:hover, #layers button:hover, #slots button:hover { border-color: var(--lilac) }
+  #presets button[aria-pressed=true] { border-color: var(--mint); color: var(--mint); background: #2b3f44 }
+  #presets .portrait {
+    display: grid; place-items: center; width: 100%; background: #544f68; overflow: hidden;
+  }
+  #presets button[aria-pressed=true] .portrait { background: #677d83 }
+  #presets canvas { max-width: 100%; height: auto }
+  #slots, #layers { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px }
+  #slots button, #layers button {
+    text-align: left; min-height: 42px; display: flex; align-items: center;
+    padding: 7px 12px; gap: 10px; border-color: var(--line); font-size: 14px;
+  }
+  #slots button::before {
+    content: ""; flex: none; box-sizing: border-box; border-radius: 3px;
+    width: 16px; height: 16px; border: 1px solid #7c748f;
+  }
+  #slots button[aria-pressed=true], #layers button[aria-pressed=true] {
+    border-color: #8272ad; background: #39334f; color: #f3edff;
+  }
+  #slots button[aria-pressed=true]::before {
+    background: var(--lilac) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath stroke='%23262236' stroke-width='2' fill='none' d='M3 8l3 3 7-7'/%3E%3C/svg%3E");
+    border-color: var(--lilac);
+  }
+  .divider { border-top: 1px solid var(--line); margin-top: 20px; padding-top: 16px }
+  #layers { max-height: calc(var(--height) - 46px); overflow: auto; padding: 3px; scrollbar-color: #736789 transparent }
+  #layers button { padding: 6px; font-size: 13px; overflow-wrap: anywhere }
+  #layers canvas { flex: none; background: #514b62; border-radius: 3px }
+  .note, #status { color: var(--muted); font-size: 13px; line-height: 1.65 }
+  .note:not(:empty) { margin-top: 15px }
+  #status { margin-top: 18px; text-align: center }
+  #status:empty { display: none }
+  @media (min-height: 992px) and (min-width: 761px) {
+    :root { --height: 768px }
+  }
+  @media (max-width: 840px) {
+    main { padding: 16px }
+    .workspace { gap: 12px }
+    #outfits, #parts { padding: 14px }
+    #slots button, #layers button { gap: 7px; padding: 6px }
+    #presets { gap: 6px }
+    #presets button { font-size: 13px }
+  }
+  @media (max-width: 760px) {
+    :root { --height: 278px }
+    main { max-width: 560px; padding: 12px }
+    .workspace { grid-template-columns: minmax(0,1fr) }
+    header { margin-bottom: 12px }
+    h1 { font-size: 20px }
+    .brand { gap: 8px }
+    .brand svg { width: 34px; height: 34px }
+    .brand .meta { font-size: 10px }
+    #download { padding: 8px 11px; font-size: 13px; gap: 6px }
+    figure { position: static }
+    .bar { min-height: 40px; padding: 5px 12px }
+    #layers { max-height: 370px }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand">
+      <svg aria-hidden="true" width="48" height="48" viewBox="0 0 24 24" shape-rendering="crispEdges">
+        <path fill="#8a70c2" d="M3 3h6v3h6V3h5v2h2v3h2v6h-5v8H5v-8H0V8h2V5h1z"/>
+        <path fill="#c7b3ff" d="M4 3h4v3h2v2h4V6h2V3h3v3h2v2h1v4h-5v8H7v-8H2V8h1V6h1z"/>
+        <path fill="#5e428b" d="M5 3h3v3h2v2h4V6h2V3h2v5h-2v2h-2v2h-4v-2H8V8H6V6H5z"/>
+        <path fill="#85efd0" d="M10 10h4v4h-1v4h-2v-4h-1z"/>
+      </svg>
+      <div><h1>像素衣橱</h1><div class="meta">SPRITE · 256 × 256</div></div>
+    </div>
+    <button id="download" disabled>
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 1v11M4 7l5 5 5-5M2 12v4h14v-4"/></svg>
+      <span id="exportText">导出透明 PNG</span>
+    </button>
+  </header>
+  <div class="workspace">
+    <figure class="panel">
+      <figcaption class="bar">
+        <strong id="lookName" aria-live="polite">预览</strong>
+        <div class="zoom" role="group" aria-label="预览缩放">
+          <button id="auto" aria-pressed="true">适应</button>
+          <button id="minus" aria-label="缩小">−</button>
+          <span id="factor"></span>
+          <button id="plus" aria-label="放大">+</button>
+        </div>
+      </figcaption>
+      <div id="stage" tabindex="0" aria-label="立绘预览，放大后可滚动">
+        <div id="frame"><canvas id="preview" width="256" height="256" aria-label="当前角色"></canvas></div>
+      </div>
+      <div class="bar">
+        <span id="layerCount" class="meta"></span>
+        <div class="swatches" role="group" aria-label="预览背景">
+          <button data-color="grid" aria-pressed="true" aria-label="棋盘格" title="棋盘格"></button>
+          <button data-color="night" aria-pressed="false" aria-label="深色" title="深色"></button>
+          <button data-color="day" aria-pressed="false" aria-label="浅色" title="浅色"></button>
+        </div>
+      </div>
+    </figure>
+    <aside class="panel">
+      <div class="tabs" role="group" aria-label="查看模式">
+        <button id="dressTab" aria-pressed="true" aria-controls="outfits">搭配</button>
+        <button id="partTab" aria-pressed="false" aria-controls="parts">单独查看部件</button>
+      </div>
+      <section id="outfits">
+        <div class="section-title"><h2>套装预设</h2></div>
+        <div id="presets"></div>
+        <div class="section-title divider"><h2>自选部件</h2><span id="total" class="meta"></span></div>
+        <div id="slots"></div>
+        <p class="note" id="rules"></p>
+      </section>
+      <section id="parts" hidden>
+        <div class="section-title"><h2>完整图层</h2><span class="meta">256 × 256</span></div>
+        <div id="layers"></div>
+        <p class="note">返回搭配可保留当前穿搭。单独导出时保留图层在画布上的原位置。</p>
+      </section>
+    </aside>
+  </div>
+  <p id="status" role="status">正在载入图层…</p>
+</main>
+<script id="assets" type="application/json">__ASSETS__</script>
+<script>
+function visibleHeight(layer, active) {
+  if (layer.slot !== 'body' && !active.has(layer.slot)) return 0
+  if (layer.hideWhen?.some(slot => active.has(slot))) return 0
+  let height = 256
+  for (const [slot, y] of Object.entries(layer.clipWhen || {})) {
+    if (active.has(slot)) height = Math.min(height, y)
+  }
+  return Math.max(0, height)
+}
+</script>
+<script>
+'use strict'
+const el = id => document.getElementById(id)
+const data = JSON.parse(el('assets').textContent)
+const images = new Map()
+const centers = new Map()
+const stage = el('stage'), preview = el('preview')
+const presetNames = {original:'全装', light:'轻装', base:'基础', casual:'便装', ...data.presetNames}
+const requirements = data.requires || {}
+const active = new Set(data.presets.original)
+let single = false, selected = data.layers[0]
+let factor = 1, auto = true
+
+function pressed(button, yes) {
+  button.setAttribute('aria-pressed', String(yes))
+}
+function centerPart() {
+  const [x, y] = centers.get(selected.id)
+  stage.scrollTop = y * factor - stage.clientHeight / 2
+  stage.scrollLeft = (x - 64) * factor - stage.clientWidth / 2
+}
+function setZoom(scale) {
+  // Keep the same part of the sprite in view as the user changes zoom.
+  const center = (stage.scrollTop + stage.clientHeight / 2) / Math.max(stage.clientHeight, factor * 256)
+  auto = scale === undefined
+  factor = auto ? Math.max(1, Math.floor(stage.clientHeight / 256)) : Math.max(1, Math.min(6, scale))
+  el('frame').style.width = (128 * factor) + 'px'
+  preview.style.width = (256 * factor) + 'px'
+  preview.style.height = (256 * factor) + 'px'
+  preview.style.marginLeft = (-64 * factor) + 'px'
+  stage.scrollTop = center * 256 * factor - stage.clientHeight / 2
+  stage.scrollLeft = (stage.scrollWidth - stage.clientWidth) / 2
+  if (single) centerPart()
+  el('factor').textContent = factor + '×'
+  el('minus').disabled = factor <= 1
+  el('plus').disabled = factor >= 6
+  pressed(el('auto'), auto)
+}
+el('auto').onclick = () => setZoom()
+el('plus').onclick = () => setZoom(factor + 1)
+el('minus').onclick = () => setZoom(factor - 1)
+window.addEventListener('resize', () => setZoom(auto ? undefined : factor))
+for (const btn of document.querySelectorAll('[data-color]')) {
+  btn.onclick = () => {
+    stage.dataset.bg = btn.dataset.color
+    for (const option of btn.parentElement.children) pressed(option, option === btn)
+  }
+}
+function render(canvas, slots, isolated) {
+  const ctx = canvas.getContext('2d')
+  ctx.imageSmoothingEnabled = false
+  ctx.clearRect(0, 0, 256, 256)
+  if (isolated) {
+    ctx.drawImage(images.get(isolated.id), 0, 0)
+    return 1
+  }
+  let count = 0
+  for (const layer of data.layers) {
+    const h = visibleHeight(layer, slots)
+    if (!h) continue
+    ctx.drawImage(images.get(layer.id), 0, 0, 256, h, 0, 0, 256, h)
+    count++
+  }
+  return count
+}
+function update() {
+  const count = render(preview, active, single ? selected : null)
+  let name = '自定义搭配'
+  for (const btn of el('presets').children) {
+    const slots = data.presets[btn.value]
+    const match = slots.length === active.size && slots.every(id => active.has(id))
+    pressed(btn, match)
+    if (match) name = presetNames[btn.value] || btn.value
+  }
+  for (const btn of el('slots').children) pressed(btn, active.has(btn.value))
+  for (const btn of el('layers').children) pressed(btn, btn.value === selected.id)
+  el('total').textContent = '已选 ' + active.size + ' / ' + Object.keys(data.slots).length
+  el('lookName').textContent = single ? selected.name : name
+  el('layerCount').textContent = single ? selected.file : '显示 ' + count + ' / ' + data.layers.length + ' 个图层'
+  el('exportText').textContent = single ? '导出部件 PNG' : '导出透明 PNG'
+  el('outfits').hidden = single
+  el('parts').hidden = !single
+  if (single) centerPart()
+  pressed(el('dressTab'), !single)
+  pressed(el('partTab'), single)
+}
+function toggle(slot, on) {
+  if (active.has(slot) === on) return
+  if (on) {
+    active.add(slot)
+    for (const parent of requirements[slot] || []) toggle(parent, true)
+  } else {
+    active.delete(slot)
+    for (const [child, parents] of Object.entries(requirements)) {
+      if (parents.includes(slot)) toggle(child, false)
+    }
+  }
+}
+function button(parent, key, text, click) {
+  const btn = document.createElement('button')
+  btn.textContent = text
+  btn.value = key
+  btn.onclick = () => { click(); update() }
+  el(parent).append(btn)
+  return btn
+}
+function canvas(w, h) {
+  const result = document.createElement('canvas')
+  result.width = w
+  result.height = h
+  return result
+}
+function thumbnail(src, x, y, w, h, width, height) {
+  const thumb = canvas(width, height)
+  const ctx = thumb.getContext('2d')
+  ctx.imageSmoothingEnabled = false
+  const scale = Math.min(width/w, height/h, 3)
+  const tw = Math.round(w * scale), th = Math.round(h * scale)
+  ctx.drawImage(src, x, y, w, h, Math.floor((width-tw)/2), Math.floor((height-th)/2), tw, th)
+  return thumb
+}
+function bounds(canvas) {
+  const pixels = canvas.getContext('2d').getImageData(0, 0, 256, 256).data
+  let left = 255, right = 0, top = 255, bottom = 0
+  for (let i=0; i<65536; i++) {
+    if (!pixels[i*4+3]) continue
+    const x = i % 256, y = Math.floor(i / 256)
+    left = Math.min(x, left); right = Math.max(x, right)
+    top = Math.min(y, top); bottom = Math.max(y, bottom)
+  }
+  return right < left ? [0,0,256,256] : [left, top, right-left+1, bottom-top+1]
+}
+async function init() {
+  setZoom()
+  await Promise.all(data.layers.map(async ({id}) => {
+    const img = new Image()
+    img.src = 'data:image/png;base64,' + data.images[id]
+    await img.decode()
+    images.set(id, img)
+  }))
+  const buffer = canvas(256, 256)
+  for (const [key, slots] of Object.entries(data.presets)) {
+    const btn = button('presets', key, presetNames[key] || key, () => {
+      active.clear()
+      for (const id of slots) toggle(id, true)
+    })
+    render(buffer, new Set(slots))
+    const icon = document.createElement('div')
+    icon.className = 'portrait'
+    icon.append(thumbnail(buffer, 86, 0, 84, 92, 84, 92))
+    btn.prepend(icon)
+  }
+  for (const [key, name] of Object.entries(data.slots)) {
+    button('slots', key, name, () => toggle(key, !active.has(key)))
+  }
+  el('rules').textContent = Object.entries(requirements)
+    .filter(([,parents]) => parents.length)
+    .map(([key,parents]) => data.slots[key] + '需搭配' + parents.map(p => data.slots[p]).join('、') + '，选择时会自动穿上。')
+    .join(' ')
+  for (const layer of data.layers) {
+    const btn = button('layers', layer.id, layer.name, () => { selected = layer })
+    render(buffer, active, layer)
+    const [x, y, w, h] = bounds(buffer)
+    centers.set(layer.id, [x + w/2, y + h/2])
+    btn.prepend(thumbnail(buffer, x, y, w, h, 38, 38))
+    btn.title = layer.file
+  }
+  el('dressTab').onclick = () => { single = false; update() }
+  el('partTab').onclick = () => { single = true; update() }
+  el('download').onclick = () => {
+    const link = document.createElement('a')
+    link.download = single ? selected.id + '.png' : 'outfit-256.png'
+    link.href = preview.toDataURL('image/png')
+    link.click()
+  }
+  update()
+  el('download').disabled = false
+  el('status').textContent = ''
+}
+init().catch(error => {
+  console.error(error)
+  el('status').textContent = '图层载入失败，请重新打开完整的离线页面。'
+})
+</script>
+</body>
+</html>

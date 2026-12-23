@@ -1,0 +1,443 @@
+{
+  "source": "imgtask_7fb61905f9cb4b9082c03f4351d52491-0.png",
+  "canvas": [
+    256,
+    768
+  ],
+  "slots": {
+    "hair": "长发",
+    "ears": "猫耳",
+    "bows": "发饰",
+    "coat": "整套上装与手套",
+    "boots": "长靴"
+  },
+  "layers": [
+    {
+      "id": "torso",
+      "slot": "base",
+      "file": "parts/torso.png"
+    },
+    {
+      "id": "armL",
+      "slot": "base",
+      "file": "parts/armL.png"
+    },
+    {
+      "id": "armR",
+      "slot": "base",
+      "file": "parts/armR.png"
+    },
+    {
+      "id": "legL",
+      "slot": "bare",
+      "file": "parts/legL.png"
+    },
+    {
+      "id": "legR",
+      "slot": "bare",
+      "file": "parts/legR.png"
+    },
+    {
+      "id": "underHair",
+      "slot": "hair",
+      "file": "parts/underHair.png"
+    },
+    {
+      "id": "short",
+      "slot": "short",
+      "file": "parts/short.png"
+    },
+    {
+      "id": "long",
+      "slot": "hair",
+      "file": "parts/long.png"
+    },
+    {
+      "id": "neck",
+      "slot": "light",
+      "file": "parts/neck.png"
+    },
+    {
+      "id": "lockL",
+      "slot": "light",
+      "file": "parts/lockL.png"
+    },
+    {
+      "id": "lockR",
+      "slot": "light",
+      "file": "parts/lockR.png"
+    },
+    {
+      "id": "shirt",
+      "slot": "coat",
+      "file": "parts/shirt.png"
+    },
+    {
+      "id": "coatL",
+      "slot": "coat",
+      "file": "parts/coatL.png"
+    },
+    {
+      "id": "coatR",
+      "slot": "coat",
+      "file": "parts/coatR.png"
+    },
+    {
+      "id": "gloves",
+      "slot": "coat",
+      "file": "parts/gloves.png"
+    },
+    {
+      "id": "upperLegs",
+      "slot": "coat",
+      "file": "parts/upperLegs.png"
+    },
+    {
+      "id": "frontHair",
+      "slot": "coat",
+      "file": "parts/frontHair.png"
+    },
+    {
+      "id": "bootL",
+      "slot": "boots",
+      "file": "parts/bootL.png"
+    },
+    {
+      "id": "bootR",
+      "slot": "boots",
+      "file": "parts/bootR.png"
+    },
+    {
+      "id": "ears",
+      "slot": "ears",
+      "file": "parts/ears.png"
+    },
+    {
+      "id": "bows",
+      "slot": "bows",
+      "file": "parts/bows.png"
+    },
+    {
+      "id": "upperBody",
+      "slot": "light",
+      "file": "parts/upperBody.png"
+    },
+    {
+      "id": "lower",
+      "slot": "light",
+      "file": "parts/lower.png"
+    },
+    {
+      "id": "thigh",
+      "slot": "coat",
+      "file": "parts/thigh.png"
+    }
+  ],
+  "presets": {
+    "original": [
+      "hair",
+      "ears",
+      "bows",
+      "coat",
+      "boots"
+    ],
+    "light": [
+      "hair",
+      "ears",
+      "bows"
+    ],
+    "base": [],
+    "casual": [
+      "hair",
+      "boots"
+    ]
+  },
+  "requires": {
+    "coat": [
+      "hair"
+    ]
+  },
+  "exclusive": [],
+  "combinations": {
+    "": [
+      "torso",
+      "armL",
+      "armR",
+      "legL",
+      "legR",
+      "short"
+    ],
+    "hair": [
+      "legL",
+      "legR",
+      "underHair",
+      "long",
+      "neck",
+      "lockL",
+      "lockR",
+      "upperBody",
+      "lower"
+    ],
+    "ears": [
+      "torso",
+      "armL",
+      "armR",
+      "legL",
+      "legR",
+      "short",
+      "ears"
+    ],
+    "hair,ears": [
+      "legL",
+      "legR",
+      "underHair",
+      "long",
+      "neck",
+      "lockL",
+      "lockR",
+      "ears",
+      "upperBody",
+      "lower"
+    ],
+    "bows": [
+      "torso",
+      "armL",
+      "armR",
+      "legL",
+      "legR",
+      "short",
+      "bows"
+    ],
+    "hair,bows": [
+      "legL",
+      "legR",
+      "underHair",
+      "long",
+      "neck",
+      "lockL",
+      "lockR",
+      "bows",
+      "upperBody",
+      "lower"
+    ],
+    "ears,bows": [
+      "torso",
+      "armL",
+      "armR",
+      "legL",
+      "legR",
+      "short",
+      "ears",
+      "bows"
+    ],
+    "hair,ears,bows": [
+      "legL",
+      "legR",
+      "underHair",
+      "long",
+      "neck",
+      "lockL",
+      "lockR",
+      "ears",
+      "bows",
+      "upperBody",
+      "lower"
+    ],
+    "hair,coat": [
+      "legL",
+      "legR",
+      "underHair",
+      "long",
+      "shirt",
+      "coatL",
+      "coatR",
+      "gloves",
+      "upperLegs",
+      "frontHair",
+      "thigh"
+    ],
+    "hair,ears,coat": [
+      "legL",
+      "legR",
+      "underHair",
+      "long",
+      "shirt",
+      "coatL",
+      "coatR",
+      "gloves",
+      "upperLegs",
+      "frontHair",
+      "ears",
+      "thigh"
+    ],
+    "hair,bows,coat": [
+      "legL",
+      "legR",
+      "underHair",
+      "long",
+      "shirt",
+      "coatL",
+      "coatR",
+      "gloves",
+      "upperLegs",
+      "frontHair",
+      "bows",
+      "thigh"
+    ],
+    "hair,ears,bows,coat": [
+      "legL",
+      "legR",
+      "underHair",
+      "long",
+      "shirt",
+      "coatL",
+      "coatR",
+      "gloves",
+      "upperLegs",
+      "frontHair",
+      "ears",
+      "bows",
+      "thigh"
+    ],
+    "boots": [
+      "torso",
+      "armL",
+      "armR",
+      "short",
+      "bootL",
+      "bootR"
+    ],
+    "hair,boots": [
+      "underHair",
+      "long",
+      "neck",
+      "lockL",
+      "lockR",
+      "bootL",
+      "bootR",
+      "upperBody",
+      "lower"
+    ],
+    "ears,boots": [
+      "torso",
+      "armL",
+      "armR",
+      "short",
+      "bootL",
+      "bootR",
+      "ears"
+    ],
+    "hair,ears,boots": [
+      "underHair",
+      "long",
+      "neck",
+      "lockL",
+      "lockR",
+      "bootL",
+      "bootR",
+      "ears",
+      "upperBody",
+      "lower"
+    ],
+    "bows,boots": [
+      "torso",
+      "armL",
+      "armR",
+      "short",
+      "bootL",
+      "bootR",
+      "bows"
+    ],
+    "hair,bows,boots": [
+      "underHair",
+      "long",
+      "neck",
+      "lockL",
+      "lockR",
+      "bootL",
+      "bootR",
+      "bows",
+      "upperBody",
+      "lower"
+    ],
+    "ears,bows,boots": [
+      "torso",
+      "armL",
+      "armR",
+      "short",
+      "bootL",
+      "bootR",
+      "ears",
+      "bows"
+    ],
+    "hair,ears,bows,boots": [
+      "underHair",
+      "long",
+      "neck",
+      "lockL",
+      "lockR",
+      "bootL",
+      "bootR",
+      "ears",
+      "bows",
+      "upperBody",
+      "lower"
+    ],
+    "hair,coat,boots": [
+      "underHair",
+      "long",
+      "shirt",
+      "coatL",
+      "coatR",
+      "gloves",
+      "upperLegs",
+      "frontHair",
+      "bootL",
+      "bootR",
+      "thigh"
+    ],
+    "hair,ears,coat,boots": [
+      "underHair",
+      "long",
+      "shirt",
+      "coatL",
+      "coatR",
+      "gloves",
+      "upperLegs",
+      "frontHair",
+      "bootL",
+      "bootR",
+      "ears",
+      "thigh"
+    ],
+    "hair,bows,coat,boots": [
+      "underHair",
+      "long",
+      "shirt",
+      "coatL",
+      "coatR",
+      "gloves",
+      "upperLegs",
+      "frontHair",
+      "bootL",
+      "bootR",
+      "bows",
+      "thigh"
+    ],
+    "hair,ears,bows,coat,boots": [
+      "underHair",
+      "long",
+      "shirt",
+      "coatL",
+      "coatR",
+      "gloves",
+      "upperLegs",
+      "frontHair",
+      "bootL",
+      "bootR",
+      "ears",
+      "bows",
+      "thigh"
+    ]
+  }
+}

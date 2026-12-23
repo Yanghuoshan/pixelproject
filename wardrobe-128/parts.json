@@ -1,0 +1,125 @@
+{
+  "source": "imgtask_7fb61905f9cb4b9082c03f4351d52491-0.png",
+  "canvas": [
+    128,
+    128
+  ],
+  "slots": {
+    "hair": "长发",
+    "ears": "猫耳",
+    "bows": "发饰",
+    "shirt": "内搭",
+    "tie": "领巾",
+    "coat": "外套",
+    "armor": "肩甲",
+    "gloves": "手套",
+    "boots": "长靴"
+  },
+  "layers": [
+    {
+      "id": "back",
+      "slot": "coat",
+      "file": "parts/back.png"
+    },
+    {
+      "id": "body",
+      "slot": "body",
+      "file": "parts/body.png"
+    },
+    {
+      "id": "ears",
+      "slot": "ears",
+      "file": "parts/ears.png"
+    },
+    {
+      "id": "shirt",
+      "slot": "shirt",
+      "file": "parts/shirt.png"
+    },
+    {
+      "id": "tie",
+      "slot": "tie",
+      "file": "parts/tie.png"
+    },
+    {
+      "id": "gloves",
+      "slot": "gloves",
+      "file": "parts/gloves.png"
+    },
+    {
+      "id": "coat",
+      "slot": "coat",
+      "file": "parts/coat.png"
+    },
+    {
+      "id": "armor",
+      "slot": "armor",
+      "file": "parts/armor.png"
+    },
+    {
+      "id": "strandL",
+      "slot": "hair",
+      "file": "parts/strandL.png"
+    },
+    {
+      "id": "strandR",
+      "slot": "hair",
+      "file": "parts/strandR.png"
+    },
+    {
+      "id": "bows",
+      "slot": "bows",
+      "file": "parts/bows.png"
+    },
+    {
+      "id": "bootL",
+      "slot": "boots",
+      "file": "parts/bootL.png"
+    },
+    {
+      "id": "bootR",
+      "slot": "boots",
+      "file": "parts/bootR.png"
+    }
+  ],
+  "presets": {
+    "original": [
+      "hair",
+      "ears",
+      "bows",
+      "shirt",
+      "tie",
+      "coat",
+      "armor",
+      "gloves",
+      "boots"
+    ],
+    "light": [
+      "hair",
+      "ears",
+      "bows"
+    ],
+    "base": [],
+    "casual": [
+      "shirt",
+      "tie",
+      "boots"
+    ]
+  },
+  "requires": {
+    "armor": [
+      "coat"
+    ]
+  },
+  "exclusive": [],
+  "clipWhenEquipped": {
+    "boots": {
+      "body": [
+        0,
+        0,
+        128,
+        75
+      ]
+    }
+  }
+}

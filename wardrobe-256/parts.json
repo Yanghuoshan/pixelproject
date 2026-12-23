@@ -1,0 +1,170 @@
+{
+  "source": "imgtask_7fb61905f9cb4b9082c03f4351d52491-0.png",
+  "canvas": [
+    256,
+    256
+  ],
+  "origin": [
+    0,
+    0
+  ],
+  "footAnchor": [
+    128,
+    241
+  ],
+  "strip": {
+    "file": "sprites.png",
+    "frames": [
+      "original",
+      "light",
+      "base",
+      "casual"
+    ]
+  },
+  "slots": {
+    "hair": "长发",
+    "ears": "猫耳",
+    "bows": "发饰",
+    "shirt": "针织背心",
+    "tie": "领巾",
+    "coat": "外套",
+    "armor": "肩甲",
+    "badge": "胸牌",
+    "gloves": "手套",
+    "boots": "长靴"
+  },
+  "layers": [
+    {
+      "id": "back",
+      "name": "外套后片",
+      "slot": "coat",
+      "file": "parts/back.png"
+    },
+    {
+      "id": "ears",
+      "name": "猫耳",
+      "slot": "ears",
+      "file": "parts/ears.png"
+    },
+    {
+      "id": "body",
+      "name": "短发基础形态",
+      "slot": "body",
+      "file": "parts/body.png",
+      "clipWhen": {
+        "boots": 151
+      }
+    },
+    {
+      "id": "shirt",
+      "name": "针织背心",
+      "slot": "shirt",
+      "file": "parts/shirt.png"
+    },
+    {
+      "id": "tie",
+      "name": "领巾",
+      "slot": "tie",
+      "file": "parts/tie.png"
+    },
+    {
+      "id": "gloveL",
+      "name": "左手套",
+      "slot": "gloves",
+      "file": "parts/gloveL.png"
+    },
+    {
+      "id": "gloveR",
+      "name": "右手套",
+      "slot": "gloves",
+      "file": "parts/gloveR.png"
+    },
+    {
+      "id": "coat",
+      "name": "外套前片与袖子",
+      "slot": "coat",
+      "file": "parts/coat.png"
+    },
+    {
+      "id": "badge",
+      "name": "胸牌",
+      "slot": "badge",
+      "file": "parts/badge.png"
+    },
+    {
+      "id": "armor",
+      "name": "肩甲",
+      "slot": "armor",
+      "file": "parts/armor.png"
+    },
+    {
+      "id": "bootL",
+      "name": "左靴",
+      "slot": "boots",
+      "file": "parts/bootL.png"
+    },
+    {
+      "id": "bootR",
+      "name": "右靴",
+      "slot": "boots",
+      "file": "parts/bootR.png"
+    },
+    {
+      "id": "bows",
+      "name": "发饰",
+      "slot": "bows",
+      "file": "parts/bows.png"
+    },
+    {
+      "id": "strandL",
+      "name": "左侧发束",
+      "slot": "hair",
+      "file": "parts/strandL.png"
+    },
+    {
+      "id": "strandR",
+      "name": "右侧发束",
+      "slot": "hair",
+      "file": "parts/strandR.png"
+    }
+  ],
+  "presets": {
+    "original": [
+      "hair",
+      "ears",
+      "bows",
+      "shirt",
+      "tie",
+      "coat",
+      "armor",
+      "badge",
+      "gloves",
+      "boots"
+    ],
+    "light": [
+      "hair",
+      "ears",
+      "bows"
+    ],
+    "base": [],
+    "casual": [
+      "shirt",
+      "tie",
+      "boots"
+    ]
+  },
+  "requires": {
+    "armor": [
+      "coat"
+    ],
+    "badge": [
+      "coat"
+    ]
+  },
+  "presetNames": {
+    "original": "全装",
+    "light": "长发基础",
+    "base": "短发基础",
+    "casual": "针织轻装"
+  }
+}
