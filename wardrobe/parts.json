@@ -1,0 +1,343 @@
+{
+  "version": 1,
+  "canvas": [
+    256,
+    384
+  ],
+  "origin": [
+    0,
+    0
+  ],
+  "side_convention": "左右按画面方向",
+  "order": "layers 按后到前叠加；同一 slot 联动",
+  "slots": {
+    "body": "身体底板",
+    "hair": "发型",
+    "ears": "猫耳",
+    "bows": "发结",
+    "shirt": "长上衣",
+    "scarf": "领巾",
+    "chain": "项链",
+    "coat": "外套",
+    "badge": "胸牌",
+    "armor": "肩甲",
+    "patch": "创可贴",
+    "gloves": "手套",
+    "boots": "长靴",
+    "ankles": "短靴"
+  },
+  "requires": {
+    "armor": [
+      "coat"
+    ],
+    "badge": [
+      "coat"
+    ],
+    "bows": [
+      "hair"
+    ],
+    "ears": [
+      "hair"
+    ]
+  },
+  "exclusive": [
+    [
+      "boots",
+      "ankles"
+    ]
+  ],
+  "presets": {
+    "original": [
+      "body",
+      "hair",
+      "ears",
+      "bows",
+      "shirt",
+      "scarf",
+      "chain",
+      "coat",
+      "badge",
+      "armor",
+      "patch",
+      "gloves",
+      "boots"
+    ],
+    "light": [
+      "body",
+      "hair",
+      "ears",
+      "bows",
+      "shirt",
+      "scarf",
+      "chain",
+      "patch",
+      "ankles"
+    ]
+  },
+  "layers": [
+    {
+      "id": "hair_back",
+      "name": "后发",
+      "slot": "hair",
+      "file": "parts/hair_back.png",
+      "visible": "visible/hair_back.png",
+      "repair": "repair/hair_back.png"
+    },
+    {
+      "id": "leg_l",
+      "name": "左腿与脚",
+      "slot": "body",
+      "file": "parts/leg_l.png",
+      "visible": "visible/leg_l.png",
+      "repair": "repair/leg_l.png"
+    },
+    {
+      "id": "leg_r",
+      "name": "右腿与脚",
+      "slot": "body",
+      "file": "parts/leg_r.png",
+      "visible": "visible/leg_r.png",
+      "repair": "repair/leg_r.png"
+    },
+    {
+      "id": "arm_l",
+      "name": "左臂",
+      "slot": "body",
+      "file": "parts/arm_l.png",
+      "visible": "visible/arm_l.png",
+      "repair": "repair/arm_l.png"
+    },
+    {
+      "id": "arm_r",
+      "name": "右臂",
+      "slot": "body",
+      "file": "parts/arm_r.png",
+      "visible": "visible/arm_r.png",
+      "repair": "repair/arm_r.png"
+    },
+    {
+      "id": "hand_l",
+      "name": "左手",
+      "slot": "body",
+      "file": "parts/hand_l.png",
+      "visible": "visible/hand_l.png",
+      "repair": "repair/hand_l.png"
+    },
+    {
+      "id": "hand_r",
+      "name": "右手",
+      "slot": "body",
+      "file": "parts/hand_r.png",
+      "visible": "visible/hand_r.png",
+      "repair": "repair/hand_r.png"
+    },
+    {
+      "id": "base",
+      "name": "基础打底衣裤",
+      "slot": "body",
+      "file": "parts/base.png",
+      "visible": "visible/base.png",
+      "repair": "repair/base.png"
+    },
+    {
+      "id": "head",
+      "name": "头脸与颈",
+      "slot": "body",
+      "file": "parts/head.png",
+      "visible": "visible/head.png",
+      "repair": "repair/head.png"
+    },
+    {
+      "id": "patch",
+      "name": "腿部创可贴",
+      "slot": "patch",
+      "file": "parts/patch.png",
+      "visible": "visible/patch.png",
+      "repair": "repair/patch.png"
+    },
+    {
+      "id": "boot_l",
+      "name": "左长靴",
+      "slot": "boots",
+      "file": "parts/boot_l.png",
+      "visible": "visible/boot_l.png",
+      "repair": "repair/boot_l.png"
+    },
+    {
+      "id": "boot_r",
+      "name": "右长靴",
+      "slot": "boots",
+      "file": "parts/boot_r.png",
+      "visible": "visible/boot_r.png",
+      "repair": "repair/boot_r.png"
+    },
+    {
+      "id": "ankle_l",
+      "name": "左短靴",
+      "slot": "ankles",
+      "file": "parts/ankle_l.png",
+      "visible": "visible/ankle_l.png",
+      "repair": "repair/ankle_l.png"
+    },
+    {
+      "id": "ankle_r",
+      "name": "右短靴",
+      "slot": "ankles",
+      "file": "parts/ankle_r.png",
+      "visible": "visible/ankle_r.png",
+      "repair": "repair/ankle_r.png"
+    },
+    {
+      "id": "shirt",
+      "name": "橄榄色连帽长上衣",
+      "slot": "shirt",
+      "file": "parts/shirt.png",
+      "visible": "visible/shirt.png",
+      "repair": "repair/shirt.png"
+    },
+    {
+      "id": "scarf",
+      "name": "紫青领巾",
+      "slot": "scarf",
+      "file": "parts/scarf.png",
+      "visible": "visible/scarf.png",
+      "repair": "repair/scarf.png"
+    },
+    {
+      "id": "chain",
+      "name": "银色项链",
+      "slot": "chain",
+      "file": "parts/chain.png",
+      "visible": "visible/chain.png",
+      "repair": "repair/chain.png"
+    },
+    {
+      "id": "glove_l",
+      "name": "左手套",
+      "slot": "gloves",
+      "file": "parts/glove_l.png",
+      "visible": "visible/glove_l.png",
+      "repair": "repair/glove_l.png"
+    },
+    {
+      "id": "glove_r",
+      "name": "右手套",
+      "slot": "gloves",
+      "file": "parts/glove_r.png",
+      "visible": "visible/glove_r.png",
+      "repair": "repair/glove_r.png"
+    },
+    {
+      "id": "coat_body",
+      "name": "外套衣身与拉链",
+      "slot": "coat",
+      "file": "parts/coat_body.png",
+      "visible": "visible/coat_body.png",
+      "repair": "repair/coat_body.png"
+    },
+    {
+      "id": "sleeve_l",
+      "name": "左袖",
+      "slot": "coat",
+      "file": "parts/sleeve_l.png",
+      "visible": "visible/sleeve_l.png",
+      "repair": "repair/sleeve_l.png"
+    },
+    {
+      "id": "sleeve_r",
+      "name": "右袖",
+      "slot": "coat",
+      "file": "parts/sleeve_r.png",
+      "visible": "visible/sleeve_r.png",
+      "repair": "repair/sleeve_r.png"
+    },
+    {
+      "id": "collar",
+      "name": "毛领",
+      "slot": "coat",
+      "file": "parts/collar.png",
+      "visible": "visible/collar.png",
+      "repair": "repair/collar.png"
+    },
+    {
+      "id": "armor_l",
+      "name": "左肩甲",
+      "slot": "armor",
+      "file": "parts/armor_l.png",
+      "visible": "visible/armor_l.png",
+      "repair": "repair/armor_l.png"
+    },
+    {
+      "id": "armor_r",
+      "name": "右肩甲",
+      "slot": "armor",
+      "file": "parts/armor_r.png",
+      "visible": "visible/armor_r.png",
+      "repair": "repair/armor_r.png"
+    },
+    {
+      "id": "badge",
+      "name": "挂扣与胸牌",
+      "slot": "badge",
+      "file": "parts/badge.png",
+      "visible": "visible/badge.png",
+      "repair": "repair/badge.png"
+    },
+    {
+      "id": "ear_l",
+      "name": "左猫耳",
+      "slot": "ears",
+      "file": "parts/ear_l.png",
+      "visible": "visible/ear_l.png",
+      "repair": "repair/ear_l.png"
+    },
+    {
+      "id": "ear_r",
+      "name": "右猫耳",
+      "slot": "ears",
+      "file": "parts/ear_r.png",
+      "visible": "visible/ear_r.png",
+      "repair": "repair/ear_r.png"
+    },
+    {
+      "id": "bangs",
+      "name": "刘海与发顶",
+      "slot": "hair",
+      "file": "parts/bangs.png",
+      "visible": "visible/bangs.png",
+      "repair": "repair/bangs.png"
+    },
+    {
+      "id": "lock_l",
+      "name": "左侧垂发",
+      "slot": "hair",
+      "file": "parts/lock_l.png",
+      "visible": "visible/lock_l.png",
+      "repair": "repair/lock_l.png"
+    },
+    {
+      "id": "lock_r",
+      "name": "右侧垂发",
+      "slot": "hair",
+      "file": "parts/lock_r.png",
+      "visible": "visible/lock_r.png",
+      "repair": "repair/lock_r.png"
+    },
+    {
+      "id": "bow_l",
+      "name": "左发结与垂带",
+      "slot": "bows",
+      "file": "parts/bow_l.png",
+      "visible": "visible/bow_l.png",
+      "repair": "repair/bow_l.png"
+    },
+    {
+      "id": "bow_r",
+      "name": "右发结与垂带",
+      "slot": "bows",
+      "file": "parts/bow_r.png",
+      "visible": "visible/bow_r.png",
+      "repair": "repair/bow_r.png"
+    }
+  ]
+}
