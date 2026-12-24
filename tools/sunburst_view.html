@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>像素试衣间 · Pixel Atelier</title>
+<style>
+  :root { --paper:#f3f1eb; --card:#fbfaf6; --ink:#20362f; --muted:#56665d; --line:#d5d9ce; --pine:#214a3b; --bright:#e0eaa7; --mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace; }
+  * { box-sizing:border-box; }
+  body { margin:0; color:var(--ink); background:var(--paper); font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; }
+  button, input { font:inherit; }
+  button { color:inherit; cursor:pointer; }
+  button:disabled { opacity:.55; cursor:wait; }
+  button:focus-visible, [tabindex]:focus-visible { outline:3px solid #ad781a; outline-offset:3px; }
+  .shell { max-width:1224px; margin:auto; padding:0 clamp(16px,4vw,58px); }
+  .mast { min-height:62px; display:flex; align-items:center; justify-content:space-between; gap:15px; border-bottom:1px solid var(--line); }
+  .brand,.local { display:flex; align-items:center; gap:10px; }
+  .brand { font:700 13px/1 var(--mono); letter-spacing:.12em; }
+  .brand svg { width:26px; height:26px; color:var(--pine); }
+  .local { color:var(--muted); font-size:12px; }
+  .local::before { content:""; width:6px; height:6px; border-radius:50%; background:#55754d; }
+  .intro { display:flex; justify-content:space-between; align-items:end; gap:15px; margin:clamp(19px,3vw,40px) 0 clamp(16px,2vw,26px); }
+  h1,h2,p,figure,fieldset { margin:0; }
+  h1 { font-size:clamp(31px,4vw,48px); line-height:1.17; font-weight:680; letter-spacing:-.055em; }
+  .intro p { margin-top:8px; font-size:14px; color:var(--muted); }
+  .serial,.eyebrow,.readout,.count,.index,.filetype,.foot { font-family:var(--mono); }
+  .serial { font-size:11px; color:var(--muted); letter-spacing:.09em; white-space:nowrap; }
+  .workspace { display:grid; grid-template-columns:minmax(0,1.65fr) minmax(320px,1fr); align-items:start; gap:clamp(14px,2vw,26px); }
+  .preview,.inspector { min-width:0; background:var(--card); border:1px solid var(--line); border-radius:15px; overflow:hidden; }
+  .preview-head,.settings-head,.group-label,.selection,.foot { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+  .preview-head { min-height:54px; padding:10px 18px; }
+  .panel-title { font-size:16px; font-weight:660; letter-spacing:.015em; }
+  .readout,.count { font-size:11px; color:var(--muted); letter-spacing:.035em; }
+  .readout { border:1px solid var(--line); border-radius:5px; padding:2px 7px; }
+  .stage { position:relative; isolation:isolate; background:#263d37; color:#89a198; }
+  .stage[data-bg="light"] { background:#eeece2; color:#9b9e8e; }
+  .stage[data-bg="grid"] { background-color:#dbe2d7; background-image:conic-gradient(#c8d2c6 25%,transparent 0 50%,#c8d2c6 0 75%,transparent 0); background-size:24px 24px; color:#879589; }
+  .stage::before,.stage::after { position:absolute; z-index:1; content:""; width:9px; height:9px; pointer-events:none; }
+  .stage::before { inset:13px auto auto 13px; border-top:1px solid; border-left:1px solid; }
+  .stage::after { inset:auto 13px 13px auto; border-bottom:1px solid; border-right:1px solid; }
+  .scrollport { overflow:auto; overscroll-behavior-x:contain; }
+  .mat { display:grid; place-items:center; width:max-content; min-width:100%; min-height:536px; padding-block:12px; }
+  #sprite { display:block; width:256px; height:256px; image-rendering:pixelated; }
+  .view-tools { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding:12px 14px; }
+  .seg { display:inline-flex; padding:3px; gap:2px; border:1px solid var(--line); border-radius:8px; background:#f0f1e9; }
+  .seg button { border:1px solid transparent; border-radius:5px; background:transparent; padding:4px 8px; min-height:30px; display:inline-flex; align-items:center; justify-content:center; gap:5px; font-size:12px; white-space:nowrap; }
+  .seg button:hover { background:#e3e7dc; }
+  .seg button[aria-pressed="true"] { background:var(--card); border-color:#b8c1b3; color:var(--pine); font-weight:650; }
+  .swatch { width:11px; height:11px; border:1px solid #86938a; border-radius:2px; }
+  .swatch.dark { background:#263d37; } .swatch.light { background:#eeece2; } .swatch.grid { background:conic-gradient(#b7c0b4 25%,#eff0e9 0 50%,#b7c0b4 0 75%,#eff0e9 0); }
+  .inspector { padding:clamp(16px,2vw,25px); }
+  .eyebrow { display:block; color:var(--muted); font-size:10px; line-height:1.3; letter-spacing:.14em; }
+  .settings-head { align-items:end; padding-bottom:14px; border-bottom:1px solid var(--line); }
+  h2 { font-size:22px; line-height:1.4; letter-spacing:-.02em; margin-top:4px; }
+  .count { white-space:nowrap; }
+  fieldset { min-width:0; padding:0; border:0; margin-top:21px; }
+  legend { padding:0; width:100%; margin-bottom:10px; }
+  .group-label { justify-content:flex-start; gap:8px; font-size:15px; font-weight:650; }
+  .index { font-size:10px; color:var(--muted); font-weight:500; }
+  .options { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; }
+  .pick { position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:5px; border:1px solid #d1d7cc; border-radius:8px; background:#f1f1e9; padding:10px 3px 8px; cursor:pointer; font-size:clamp(11px,1.1vw,13px); line-height:1.42; }
+  .pick:hover { border-color:#829b84; }
+  .pick:has(input:checked) { border-color:var(--pine); background:#e7eddf; box-shadow:inset 0 0 0 1px var(--pine); color:#183d30; font-weight:650; }
+  .pick:has(input:focus-visible) { outline:3px solid #ad781a; outline-offset:2px; }
+  .pick input { position:absolute; z-index:1; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer; }
+  .mark { position:absolute; right:6px; top:6px; width:9px; height:9px; background:var(--pine); border-radius:50%; visibility:hidden; }
+  input:checked ~ .mark { visibility:visible; }
+  .thumb { display:grid; place-items:center; width:42px; height:42px; color:#7b897e; font-size:22px; font-weight:400; }
+  .thumb canvas { width:36px; height:36px; image-rendering:pixelated; }
+  .export { border-top:1px solid var(--line); padding-top:15px; margin-top:22px; }
+  .selection { align-items:baseline; flex-wrap:wrap; gap:3px 10px; margin-bottom:12px; }
+  .selection-label { color:var(--muted); font-size:12px; }
+  #combination { font-size:13px; font-weight:600; }
+  #download { width:100%; display:flex; align-items:center; justify-content:center; gap:9px; border:0; border-radius:8px; min-height:44px; padding:9px 12px; background:var(--pine); color:#fafbef; font-weight:650; }
+  #download:not(:disabled):hover { background:#18392d; }
+  #download svg { width:17px; height:17px; }
+  .export-note { margin-top:7px; font-size:11px; text-align:center; color:var(--muted); }
+  .error:not(:empty) { margin-top:12px; color:#883b28; font-size:13px; }
+  .foot { flex-wrap:wrap; justify-content:flex-start; gap:8px 20px; padding:17px 0 22px; font-size:10px; color:var(--muted); letter-spacing:.035em; }
+  .foot a { margin-left:auto; color:var(--pine); font-size:12px; text-underline-offset:3px; }
+  @media(max-width:890px) { .workspace { grid-template-columns:minmax(0,1.35fr) minmax(284px,1fr); } .view-tools { justify-content:center; } .mat { min-height:420px; } }
+  @media(max-width:720px) { .workspace { grid-template-columns:minmax(0,1fr); } .intro { margin:19px 0 16px; } .serial { display:none; } .mat { min-height:296px; } .settings-head { padding-bottom:10px; } .pick { font-size:13px; } }
+  @media(max-width:400px) { .shell { padding-inline:10px; } .mast { min-height:48px; } .view-tools { gap:5px; padding:8px 5px; } .seg { gap:0; padding:2px; } .seg button { padding:3px 5px; } }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="mast"><div class="brand"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M10 0h4v6h4v4h6v4h-6v4h-4v6h-4v-6H6v-4H0v-4h6V6h4z"/><path fill="#e0eaa7" d="M10 10h4v4h-4z"/></svg>PIXEL ATELIER</div><span class="local">离线工作台</span></header>
+  <main>
+    <div class="intro"><div><h1>像素试衣间</h1><p>搭配外套与头饰，检查细节，导出透明立绘。</p></div><span class="serial" aria-hidden="true">SPRITE STUDY&nbsp; / &nbsp;01</span></div>
+    <div class="workspace">
+      <figure class="preview" aria-label="像素立绘预览">
+        <figcaption class="preview-head"><span class="panel-title">立绘预览</span><span id="dimensions" class="readout">256 × 256 px</span></figcaption>
+        <div id="stage" class="stage" data-bg="dark"><div id="scrollport" class="scrollport" tabindex="0" aria-label="立绘画布，放大后可滚动查看"><div class="mat"><canvas id="sprite" width="256" height="256" role="img" aria-label="当前组合的像素立绘"></canvas></div></div></div>
+        <div class="view-tools">
+          <div class="seg" role="group" aria-label="预览倍率"><button type="button" data-scale="1" aria-pressed="true">1× 原像素</button><button type="button" data-scale="2" aria-pressed="false">2× 放大</button></div>
+          <div class="seg" role="group" aria-label="预览底色"><button type="button" data-tone="dark" aria-pressed="true"><i class="swatch dark" aria-hidden="true"></i>深色</button><button type="button" data-tone="light" aria-pressed="false"><i class="swatch light" aria-hidden="true"></i>浅色</button><button type="button" data-tone="grid" aria-pressed="false"><i class="swatch grid" aria-hidden="true"></i>棋盘格</button></div>
+        </div>
+      </figure>
+      <section class="inspector" aria-labelledby="settings-title">
+        <div class="settings-head"><div><span class="eyebrow" lang="en">WARDROBE</span><h2 id="settings-title">搭配面板</h2></div><span id="count" class="count"></span></div>
+        <div id="slots"></div>
+        <div class="export"><div class="selection"><span class="selection-label">当前组合</span><output id="combination" aria-live="polite">正在载入…</output></div><button id="download" type="button" disabled><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>下载透明 PNG</button><p class="export-note">按原像素导出，不含预览底色。</p></div>
+        <p id="error" class="error" role="alert"></p><noscript>请启用 JavaScript 以预览和切换搭配。</noscript>
+      </section>
+    </div>
+  </main>
+  <footer class="foot"><span id="anchor"></span><span id="model"></span><a href="workflow.html">制作流程与检查</a></footer>
+</div>
+<script type="application/json" id="atelier-data">__ATELIER_DATA__</script>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const make = tag => document.createElement(tag);
+
+function loadLayer(source, size, id) {
+  return new Promise((resolve, reject) => {
+    const image = new Image();
+    image.onload = () => image.naturalWidth === size[0] && image.naturalHeight === size[1] ? resolve(image) : reject(new Error(`图层 ${id} 尺寸不一致`));
+    image.onerror = () => reject(new Error(`无法读取图层 ${id}`));
+    if (typeof source !== 'string' || !source.startsWith('data:image/png;base64,')) { reject(new Error(`图层 ${id} 不是内嵌 PNG`)); return; }
+    image.src = source;
+  });
+}
+
+function makeThumbnail(size, selected, layers) {
+  const box = make('span'); box.className = 'thumb'; box.setAttribute('aria-hidden', 'true');
+  if (!selected.length) { box.textContent = '—'; return box; }
+  const buffer = make('canvas'); [buffer.width, buffer.height] = size;
+  const ctx = buffer.getContext('2d');
+  selected.forEach(id => ctx.drawImage(layers.get(id), 0, 0));
+  const [w, h] = size, { data } = ctx.getImageData(0, 0, w, h);
+  let left = w, top = h, right = -1, bottom = -1;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    if (!data[(y * w + x) * 4 + 3]) continue;
+    left = Math.min(left, x); right = Math.max(right, x); top = Math.min(top, y); bottom = Math.max(bottom, y);
+  }
+  if (right < 0) return box;
+  const thumb = make('canvas'); thumb.width = thumb.height = 36;
+  const tc = thumb.getContext('2d'); tc.imageSmoothingEnabled = false;
+  const sw = right-left+1, sh = bottom-top+1, k = 36/Math.max(sw,sh);
+  const dw = Math.max(1, Math.round(sw*k)), dh = Math.max(1, Math.round(sh*k));
+  tc.drawImage(buffer,left,top,sw,sh,Math.floor((36-dw)/2),Math.floor((36-dh)/2),dw,dh);
+  box.append(thumb); return box;
+}
+
+function wireButtons(selector, attribute, apply) {
+  const buttons = [...document.querySelectorAll(selector)];
+  const select = value => {
+    apply(value);
+    buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset[attribute] === value)));
+  };
+  buttons.forEach(button => button.addEventListener('click', () => select(button.dataset[attribute])));
+  return select;
+}
+
+async function start() {
+  const data = JSON.parse(byId('atelier-data').textContent);
+  const sprite = byId('sprite'), ctx = sprite.getContext('2d'), download = byId('download');
+  const slots = Object.entries(data.slots), chosen = { ...data.default };
+  [sprite.width, sprite.height] = data.canvas;
+  byId('dimensions').textContent = data.canvas.join(' × ') + ' px';
+  byId('count').textContent = slots.reduce((count,[,slot]) => count * Object.keys(slot.options).length,1) + ' 种组合';
+  byId('anchor').textContent = '脚底锚点 (' + data.anchor.join(', ') + ')';
+  byId('model').textContent = data.model;
+  const port = byId('scrollport');
+  const setScale = wireButtons('[data-scale]', 'scale', value => {
+    sprite.style.width = (sprite.width * Number(value)) + 'px';
+    sprite.style.height = (sprite.height * Number(value)) + 'px';
+    port.scrollLeft = (port.scrollWidth - port.clientWidth) / 2;
+  });
+  setScale(port.clientWidth >= data.canvas[0] * 2 ? '2' : '1');
+  wireButtons('[data-tone]', 'tone', tone => { byId('stage').dataset.bg = tone; });
+  const layers = new Map(await Promise.all(data.order.map(async id => [id, await loadLayer(data.images[id], data.canvas, id)])));
+  function draw() {
+    const active = new Set(['base']), names = [];
+    for (const [key,slot] of slots) {
+      const option = slot.options[chosen[key]];
+      names.push(option.label); option.layers.forEach(id => active.add(id));
+    }
+    ctx.clearRect(0, 0, sprite.width, sprite.height);
+    ctx.imageSmoothingEnabled = false;
+    for (const id of data.order) if (active.has(id)) ctx.drawImage(layers.get(id), 0, 0);
+    byId('combination').textContent = names.join(' · ');
+    sprite.setAttribute('aria-label', '当前立绘：' + names.join('、'));
+  }
+  slots.forEach(([key,slot],index) => {
+    const group = make('fieldset'), legend = make('legend'), heading = make('span'), number = make('span'), options = make('div');
+    heading.className = 'group-label'; number.className = 'index'; number.setAttribute('aria-hidden', 'true'); number.textContent = String(index+1).padStart(2,'0');
+    heading.append(number, slot.label); legend.append(heading); options.className = 'options';
+    for (const [value,option] of Object.entries(slot.options)) {
+      const label = make('label'), radio = make('input'), mark = make('span'), text = make('span');
+      label.className = 'pick'; radio.type = 'radio'; radio.name = key; radio.value = value; radio.checked = chosen[key] === value;
+      radio.addEventListener('change', () => { if (radio.checked) { chosen[key] = value; draw(); } });
+      mark.className = 'mark'; mark.setAttribute('aria-hidden', 'true'); text.textContent = option.label;
+      label.append(radio, mark, makeThumbnail(data.canvas, data.order.filter(id => option.layers.includes(id)), layers), text); options.append(label);
+    }
+    group.append(legend, options); byId('slots').append(group);
+  });
+  draw();
+  download.addEventListener('click', () => {
+    const link = make('a'); link.download = 'atelier-' + slots.map(([key]) => chosen[key]).join('-') + '.png';
+    link.href = sprite.toDataURL('image/png'); document.body.append(link); link.click(); link.remove();
+  });
+  download.disabled = false;
+}
+start().catch(error => {
+  byId('combination').textContent = '预览不可用';
+  byId('error').textContent = '无法载入换装资源。请重新打开完整的离线页面。';
+  console.error(error);
+});
+</script>
+</body>
+</html>

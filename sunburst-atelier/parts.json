@@ -1,0 +1,251 @@
+{
+  "canvas": [
+    256,
+    256
+  ],
+  "anchor": [
+    128,
+    241
+  ],
+  "model": "gpt-image-2.6-sunburst",
+  "default": {
+    "outer": "field",
+    "ornament": "ribbon"
+  },
+  "slots": {
+    "outer": {
+      "label": "外套",
+      "options": {
+        "none": {
+          "label": "只穿内搭",
+          "layers": []
+        },
+        "field": {
+          "label": "石墨重装外套",
+          "layers": [
+            "field"
+          ]
+        },
+        "flight": {
+          "label": "雾蓝飞行夹克",
+          "layers": [
+            "flight"
+          ]
+        }
+      }
+    },
+    "ornament": {
+      "label": "头饰",
+      "options": {
+        "none": {
+          "label": "无头饰",
+          "layers": []
+        },
+        "ribbon": {
+          "label": "紫缎耳结",
+          "layers": [
+            "ribbon"
+          ]
+        },
+        "clip": {
+          "label": "青瓷发扣",
+          "layers": [
+            "clip"
+          ]
+        }
+      }
+    }
+  },
+  "order": [
+    "base",
+    "field",
+    "flight",
+    "ribbon",
+    "clip"
+  ],
+  "parts": {
+    "base": "parts/base.png",
+    "field": "parts/field.png",
+    "flight": "parts/flight.png",
+    "ribbon": "parts/ribbon.png",
+    "clip": "parts/clip.png"
+  },
+  "combinations": {
+    "none/none": {
+      "layers": [
+        "base"
+      ],
+      "rect": [
+        0,
+        0,
+        256,
+        256
+      ]
+    },
+    "none/ribbon": {
+      "layers": [
+        "base",
+        "ribbon"
+      ],
+      "rect": [
+        256,
+        0,
+        256,
+        256
+      ]
+    },
+    "none/clip": {
+      "layers": [
+        "base",
+        "clip"
+      ],
+      "rect": [
+        512,
+        0,
+        256,
+        256
+      ]
+    },
+    "field/none": {
+      "layers": [
+        "base",
+        "field"
+      ],
+      "rect": [
+        0,
+        256,
+        256,
+        256
+      ]
+    },
+    "field/ribbon": {
+      "layers": [
+        "base",
+        "field",
+        "ribbon"
+      ],
+      "rect": [
+        256,
+        256,
+        256,
+        256
+      ]
+    },
+    "field/clip": {
+      "layers": [
+        "base",
+        "field",
+        "clip"
+      ],
+      "rect": [
+        512,
+        256,
+        256,
+        256
+      ]
+    },
+    "flight/none": {
+      "layers": [
+        "base",
+        "flight"
+      ],
+      "rect": [
+        0,
+        512,
+        256,
+        256
+      ]
+    },
+    "flight/ribbon": {
+      "layers": [
+        "base",
+        "flight",
+        "ribbon"
+      ],
+      "rect": [
+        256,
+        512,
+        256,
+        256
+      ]
+    },
+    "flight/clip": {
+      "layers": [
+        "base",
+        "flight",
+        "clip"
+      ],
+      "rect": [
+        512,
+        512,
+        256,
+        256
+      ]
+    }
+  },
+  "anchors": {
+    "eyes": [
+      [
+        122,
+        42
+      ],
+      [
+        134,
+        42
+      ]
+    ],
+    "temples": [
+      [
+        109,
+        30
+      ],
+      [
+        146,
+        30
+      ]
+    ],
+    "shoulders": [
+      [
+        109,
+        65
+      ],
+      [
+        147,
+        65
+      ]
+    ],
+    "wrists": [
+      [
+        89,
+        111
+      ],
+      [
+        167,
+        111
+      ]
+    ],
+    "tunic_hem": [
+      128,
+      134
+    ],
+    "soles": [
+      [
+        110,
+        241
+      ],
+      [
+        146,
+        241
+      ]
+    ]
+  },
+  "palette": "palette.json",
+  "atlas": "sprites.png",
+  "sampling": "nearest",
+  "alpha": "binary",
+  "references": [
+    "../rawimg/ChatGPT 图像 2026年12月23日 21_14_56.webp",
+    "../rawimg/ChatGPT 图像 2026年12月23日 21_14_59.webp"
+  ],
+  "registration": "registration.json"
+}
