@@ -55,7 +55,7 @@ class UUImagesTest(unittest.TestCase):
         uu.run(self.prompt, [self.ref, self.ref], self.out, mask=self.mask, size="1536x1024")
         self.request.assert_called_once()
         req = self.request.call_args.args[0]
-        self.assertEqual(req.full_url, "https://uuapi.net/v1/images/edits")
+        self.assertEqual(req.full_url, "https://uuapi.io/v1/images/edits")
         self.assertEqual(req.get_method(), "POST")
         self.assertEqual(req.get_header("Authorization"), "Bearer dummy-secret")
         self.assertNotIn("Authorization", req.headers)
@@ -71,7 +71,7 @@ class UUImagesTest(unittest.TestCase):
         self.request.side_effect = [reply(url=url), io.BytesIO(png())]
         uu.run(self.prompt, [], self.out, response_format="url")
         generate, download = [call.args[0] for call in self.request.call_args_list]
-        self.assertEqual(generate.full_url, "https://uuapi.net/v1/images/generations")
+        self.assertEqual(generate.full_url, "https://uuapi.io/v1/images/generations")
         self.assertNotIn("images", json.loads(generate.data))
         self.assertEqual(download.full_url, url)
         self.assertEqual(download.get_method(), "GET")

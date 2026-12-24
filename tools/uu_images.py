@@ -19,7 +19,7 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 from PIL import Image
 
 
-API = "https://uuapi.net/v1/images/"
+API = "https://uuapi.io/v1/images/"
 MODEL = "gpt-image-2.6-sunburst"
 MAX_BYTES = 32 << 20
 
